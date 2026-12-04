@@ -3,15 +3,18 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val versionCodeCi = findProperty("versionCodeCi")?.toString()?.toIntOrNull()
+val releaseKeystore = System.getenv("RELEASE_KEYSTORE_PATH")?.takeIf { file(it).exists() }
+
 android {
-    namespace = "com.davidsant7e.luna"
+    namespace = "io.github.el_ermitanho.laluna.app"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.davidsant7e.luna"
+        applicationId = "io.github.el_ermitanho.laluna.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = versionCodeCi ?: 1
         versionName = "0.1"
     }
 
@@ -23,10 +26,19 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
