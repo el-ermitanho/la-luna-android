@@ -12,6 +12,7 @@ import io.github.el_ermitanho.laluna.app.nucleo.Formato
 import io.github.el_ermitanho.laluna.app.nucleo.Recordatorios
 import io.github.el_ermitanho.laluna.app.nucleo.Rutina
 import io.github.el_ermitanho.laluna.app.nucleo.Suelta
+import io.github.el_ermitanho.laluna.app.nucleo.Textos
 import io.github.el_ermitanho.laluna.app.nucleo.TipoDia
 import io.github.el_ermitanho.laluna.app.registro.Registro
 import java.time.LocalDate
@@ -142,7 +143,7 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
         if (si) {
             cambiar { d }
             Registro.evento("IMPORTAR", "hecho", "tipos" to d.tipos.size, "sueltas" to d.sueltas.size, "rutinas" to d.rutinas.size)
-            mensaje("Respaldo cargado: ${d.tipos.size} tipos, ${d.sueltas.size} actividades y ${d.rutinas.size} rutinas.")
+            mensaje("Respaldo cargado: ${Textos.cantidad(d.tipos.size, "tipo", "tipos")}, ${Textos.cantidad(d.sueltas.size, "actividad", "actividades")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}.")
         }
     }
 

@@ -318,7 +318,7 @@ fun DialogoImportar(d: Datos, confirmar: (Boolean) -> Unit) {
         onDismissRequest = { confirmar(false) },
         title = { Text("¿Cargar el respaldo?") },
         text = {
-            Text("Trae ${d.tipos.size} tipos de día, ${d.sueltas.size} actividades sueltas y ${d.rutinas.size} rutinas. Reemplaza todo lo que hay ahora en La Luna (exporta antes un respaldo si quieres guardarlo).")
+            Text("Trae ${Textos.cantidad(d.tipos.size, "tipo de día", "tipos de día")}, ${Textos.cantidad(d.sueltas.size, "actividad suelta", "actividades sueltas")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}. Reemplaza todo lo que hay ahora en La Luna (exporta antes un respaldo si quieres guardarlo).")
         },
         confirmButton = { TextButton(onClick = { confirmar(true) }) { Text("Reemplazar") } },
         dismissButton = { TextButton(onClick = { confirmar(false) }) { Text("Cancelar") } },
