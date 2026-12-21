@@ -107,7 +107,7 @@ object Avisos {
             .setStyle(NotificationCompat.BigTextStyle().bigText(a.texto))
             .setContentIntent(pi)
             .setAutoCancel(true)
-            .setColor(0xFF1F2A5C.toInt())
+            .setColor(ctx.getColor(R.color.arcanos_noche))
             .build()
         try {
             NotificationManagerCompat.from(ctx).notify(a.clave.hashCode(), n)

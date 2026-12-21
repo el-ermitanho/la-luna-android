@@ -50,6 +50,7 @@ import io.github.el_ermitanho.laluna.app.nucleo.Formato
 import io.github.el_ermitanho.laluna.app.nucleo.Plantilla
 import io.github.el_ermitanho.laluna.app.nucleo.Textos
 import io.github.el_ermitanho.laluna.app.nucleo.TipoDia
+import io.github.el_ermitanho.arcanos.ui.Arcanos
 
 // ======================= Lista de tipos =======================
 
@@ -88,7 +89,7 @@ fun PantallaTipos(e: Estado, vm: LunaViewModel) {
         }
         ExtendedFloatingActionButton(
             onClick = vm::nuevoTipo, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            containerColor = Durazno, contentColor = AzulNoche,
+            containerColor = Arcanos.colores.durazno, contentColor = Arcanos.colores.noche,
         ) { Text("+ Tipo de día") }
     }
 }
@@ -111,9 +112,9 @@ fun EditorTipo(t: TipoDia, e: Estado, vm: LunaViewModel) {
         topBar = {
             TopAppBar(
                 title = { Text(if (nuevo) "Nuevo tipo de día" else t.nombre) },
-                navigationIcon = { TextButton(onClick = { if (cambiado) salir = true else vm.cerrarEditor() }) { Text("‹", color = Durazno) } },
-                actions = { TextButton(onClick = vm::guardarEditando) { Text("Guardar", color = Durazno, fontWeight = FontWeight.Bold) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AzulNoche, titleContentColor = Durazno),
+                navigationIcon = { TextButton(onClick = { if (cambiado) salir = true else vm.cerrarEditor() }) { Text("‹", color = Arcanos.colores.durazno) } },
+                actions = { TextButton(onClick = vm::guardarEditando) { Text("Guardar", color = Arcanos.colores.durazno, fontWeight = FontWeight.Bold) } },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Arcanos.colores.noche, titleContentColor = Arcanos.colores.durazno),
             )
         },
     ) { pad ->
@@ -217,7 +218,7 @@ fun EditorTipo(t: TipoDia, e: Estado, vm: LunaViewModel) {
             }
             if (!nuevo) item {
                 HorizontalDivider()
-                TextButton(onClick = { borrar = true }) { Text("Borrar este tipo de día", color = Choque) }
+                TextButton(onClick = { borrar = true }) { Text("Borrar este tipo de día", color = Choque()) }
             }
         }
     }

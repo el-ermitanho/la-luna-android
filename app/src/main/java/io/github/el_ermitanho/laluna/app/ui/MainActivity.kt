@@ -19,6 +19,11 @@ import io.github.el_ermitanho.laluna.app.avisos.Avisos
 import io.github.el_ermitanho.laluna.app.registro.Registro
 import java.io.File
 import java.time.LocalDate
+import io.github.el_ermitanho.arcanos.ui.ArcanosTema
+import io.github.el_ermitanho.arcanos.ui.arcanosFamiliasGoogle
+import io.github.el_ermitanho.laluna.app.R
+
+private val familias by lazy { arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs) }
 
 class MainActivity : ComponentActivity() {
     private val vm: LunaViewModel by viewModels()
@@ -37,7 +42,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) recibir(intent)
         setContent {
-            TemaLuna {
+            ArcanosTema(familias = familias) {
                 val e by vm.estado.collectAsStateWithLifecycle()
                 App(
                     e, vm,
