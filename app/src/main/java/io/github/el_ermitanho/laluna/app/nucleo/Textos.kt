@@ -39,6 +39,9 @@ object Textos {
         else -> "$k ${if (k == 1) "día" else "días"} después"
     }
 
+    /** «1 rutina», «0 rutinas», «3 rutinas»: el número con el sustantivo en singular o plural. */
+    fun cantidad(n: Int, singular: String, plural: String): String = "$n ${if (n == 1) singular else plural}"
+
     /** «L a V», «L X V», «todos los días». */
     fun diasSemana(dias: Set<DayOfWeek>): String {
         if (dias.size == 7) return "todos los días"
