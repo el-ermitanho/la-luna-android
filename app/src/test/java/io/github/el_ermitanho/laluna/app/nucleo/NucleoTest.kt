@@ -459,3 +459,68 @@ class RecordatoriosTest {
         assertEquals(1, Recordatorios.entre(d, a, LocalDateTime.parse("2026-11-27T23:00"), LocalDateTime.parse("2026-11-27T23:59")).size)
     }
 }
+
+class RutinaTest {
+    /** Medicamento 3 veces al día, del lun 14 al jue 31 dic 2026; gafas de lunes a viernes. */
+    private val medicamento = Rutina("med", "Tomar medicamento", listOf(20 * 60, 8 * 60, 14 * 60), desde = f("2026-12-14"), hasta = f("2026-12-31"), nota = "1 pastilla")
+    private val gafas = Rutina("gafas", "Ponerme las gafas", listOf(9 * 60, 15 * 60), dias = LV)
+    private val d = Datos(rutinas = listOf(medicamento, gafas), tipos = listOf(trabajo()))
+
+    @Test fun `cada hora es una toma con su check`() {
+        val tomas = Agenda.instancias(d, f("2026-12-14")).filter { it.rutinaId == "med" }
+        assertEquals(listOf(8 * 60, 14 * 60, 20 * 60), tomas.map { it.franja.inicio })
+        assertEquals(listOf(1, 2, 3), tomas.map { it.toma })
+        assertTrue(tomas.all { it.tomas == 3 && it.nota == "1 pastilla" })
+        assertEquals("r:med:480:2026-12-14", tomas[0].clave)
+        assertEquals("2 de 3 del día", Textos.origen(tomas[1], d))
+
+        val hecha = Agenda.alternarHecha(d, tomas[0].clave)
+        val p = Agenda.progreso(hecha, f("2026-12-14"))
+        assertEquals(1, p.hechas)
+        // La toma del día siguiente no queda hecha.
+        assertTrue(Agenda.instancias(hecha, f("2026-12-15")).none { it.clave in hecha.hechas })
+    }
+
+    @Test fun `respeta dias de la semana y fechas`() {
+        fun titulos(s: String) = Agenda.instancias(d, f(s)).filter { it.esRutina }.map { it.titulo }.distinct()
+        assertEquals(listOf("Ponerme las gafas"), titulos("2026-12-11")) // antes de que empiece el medicamento
+        assertEquals(listOf("Tomar medicamento"), titulos("2026-12-19")) // sábado: sin gafas
+        assertEquals(setOf("Tomar medicamento", "Ponerme las gafas"), titulos("2026-12-31").toSet())
+        assertEquals(listOf("Ponerme las gafas"), titulos("2027-01-01"))
+    }
+
+    @Test fun `las tomas no chocan con otras actividades`() {
+        // Gafas a las 9:00 y medicamento a las 14:00 caen dentro de la jornada 8–17.
+        assertTrue(Conflictos.delDia(d, f("2026-12-14")).isEmpty())
+    }
+
+    @Test fun `avisan como cualquier actividad con hora`() {
+        val a = Recordatorios.Ajustes(actividades = true, minutosAntes = 0)
+        val avisos = Recordatorios.delDia(d, f("2026-12-19"), a)
+        assertEquals(listOf("Tomar medicamento"), avisos.map { it.titulo }.distinct())
+        assertEquals(3, avisos.size)
+    }
+
+    @Test fun `borrar y limpiar viejos`() {
+        val clave = "r:med:480:2026-12-14"
+        var x = Agenda.omitir(Agenda.alternarHecha(d, "r:med:840:2026-12-14"), clave)
+        x = Agenda.limpiarViejos(x, f("2026-12-15"))
+        assertTrue(x.hechas.isEmpty() && x.omitidas.isEmpty())
+
+        x = Agenda.alternarHecha(d, clave)
+        x = Agenda.borrarRutina(x, "med")
+        assertNull(x.rutina("med"))
+        assertTrue(x.hechas.isEmpty())
+        assertNotNull(x.rutina("gafas"))
+    }
+
+    @Test fun `ida y vuelta en el respaldo`() {
+        val x = d.copy(hechas = setOf("r:med:480:2026-12-14"))
+        val json = Formato.aJson(x)
+        assertTrue(json.contains("\"horas\":[\"08:00\",\"14:00\",\"20:00\"]"))
+        val y = Formato.deJson(json)
+        assertEquals(x.copy(rutinas = x.rutinas.map { it.copy(horas = it.horasOrdenadas) }), y)
+        // Un respaldo solo con rutinas también vale.
+        assertEquals(1, Formato.deJson("""{"rutinas":[{"titulo":"Gafas","horas":["09:00"]}]}""").rutinas.size)
+    }
+}

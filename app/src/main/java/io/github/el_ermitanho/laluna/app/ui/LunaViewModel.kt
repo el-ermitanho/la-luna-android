@@ -10,6 +10,7 @@ import io.github.el_ermitanho.laluna.app.nucleo.Agenda
 import io.github.el_ermitanho.laluna.app.nucleo.Datos
 import io.github.el_ermitanho.laluna.app.nucleo.Formato
 import io.github.el_ermitanho.laluna.app.nucleo.Recordatorios
+import io.github.el_ermitanho.laluna.app.nucleo.Rutina
 import io.github.el_ermitanho.laluna.app.nucleo.Suelta
 import io.github.el_ermitanho.laluna.app.nucleo.TipoDia
 import io.github.el_ermitanho.laluna.app.registro.Registro
@@ -85,6 +86,8 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
     fun restaurar(clave: String) = cambiar { Agenda.restaurar(it, clave) }
     fun guardarSuelta(s: Suelta) = cambiar { Agenda.guardarSuelta(it, s) }
     fun borrarSuelta(id: String) = cambiar { Agenda.borrarSuelta(it, id) }
+    fun guardarRutina(r: Rutina) = cambiar { Agenda.guardarRutina(it, r) }
+    fun borrarRutina(id: String) = cambiar { Agenda.borrarRutina(it, id) }
     fun marcarDia(tipoId: String, d: LocalDate) = cambiar { Agenda.marcarDia(it, tipoId, d) }
     fun quitarDia(tipoId: String, d: LocalDate) = cambiar { Agenda.quitarDia(it, tipoId, d) }
     fun visto(clave: String, si: Boolean = true) = cambiar { it.copy(vistos = if (si) it.vistos + clave else it.vistos - clave) }
@@ -138,8 +141,8 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
         _estado.update { it.copy(porImportar = null) }
         if (si) {
             cambiar { d }
-            Registro.evento("IMPORTAR", "hecho", "tipos" to d.tipos.size, "sueltas" to d.sueltas.size)
-            mensaje("Respaldo cargado: ${d.tipos.size} tipos y ${d.sueltas.size} actividades.")
+            Registro.evento("IMPORTAR", "hecho", "tipos" to d.tipos.size, "sueltas" to d.sueltas.size, "rutinas" to d.rutinas.size)
+            mensaje("Respaldo cargado: ${d.tipos.size} tipos, ${d.sueltas.size} actividades y ${d.rutinas.size} rutinas.")
         }
     }
 

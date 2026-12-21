@@ -32,6 +32,15 @@ object Agenda {
         for (s in datos.sueltas) if (s.fecha == d) {
             r += Instancia(Instancia.claveSuelta(s.id), s.titulo, d, s.franja, s.nota, sueltaId = s.id)
         }
+        for (ru in datos.rutinas) if (ru.aplica(d)) {
+            val horas = ru.horasOrdenadas
+            horas.forEachIndexed { n, h ->
+                r += Instancia(
+                    Instancia.claveRutina(ru.id, h, d), ru.titulo, d, Franja(h), ru.nota,
+                    rutinaId = ru.id, toma = n + 1, tomas = horas.size,
+                )
+            }
+        }
         for (t in datos.tipos) for (p in t.plantillas) {
             val ancla = d.minusDays(p.desplazamiento.toLong())
             if (!anclaValida(t, ancla, p.desplazamiento)) continue
@@ -79,6 +88,24 @@ object Agenda {
 
     fun borrarSuelta(datos: Datos, id: String): Datos =
         datos.copy(sueltas = datos.sueltas.filter { it.id != id }, hechas = datos.hechas - Instancia.claveSuelta(id))
+
+    /** Agrega o reemplaza (mismo id) una rutina. */
+    fun guardarRutina(datos: Datos, ru: Rutina): Datos {
+        val i = datos.rutinas.indexOfFirst { it.id == ru.id }
+        val l = datos.rutinas.toMutableList()
+        if (i >= 0) l[i] = ru else l += ru
+        return datos.copy(rutinas = l)
+    }
+
+    /** Borra la rutina y lo que se guardó de sus tomas. */
+    fun borrarRutina(datos: Datos, id: String): Datos {
+        val prefijo = "r:$id:"
+        return datos.copy(
+            rutinas = datos.rutinas.filter { it.id != id },
+            hechas = datos.hechas.filterNot { it.startsWith(prefijo) }.toSet(),
+            omitidas = datos.omitidas.filterNot { it.startsWith(prefijo) }.toSet(),
+        )
+    }
 
     /** Agrega o reemplaza (mismo id) un tipo de día. */
     fun guardarTipo(datos: Datos, t: TipoDia): Datos {
@@ -129,7 +156,7 @@ object Agenda {
     /** Borra estados guardados de días anteriores a [antesDe] (para que el archivo no crezca sin fin). */
     fun limpiarViejos(datos: Datos, antesDe: LocalDate): Datos {
         fun vieja(clave: String): Boolean {
-            if (!clave.startsWith("t:")) return false
+            if (!clave.startsWith("t:") && !clave.startsWith("r:")) return false
             val f = runCatching { LocalDate.parse(clave.substringAfterLast(':')) }.getOrNull() ?: return false
             return f.isBefore(antesDe)
         }
