@@ -66,9 +66,12 @@ import io.github.el_ermitanho.laluna.app.nucleo.Instancia
 import io.github.el_ermitanho.laluna.app.nucleo.Suelta
 import io.github.el_ermitanho.laluna.app.nucleo.Textos
 import java.time.LocalDate
+import io.github.el_ermitanho.arcanos.ui.Arcanos
+import io.github.el_ermitanho.arcanos.ui.ArcanosColores
 
-/** Rojo de los choques de horario. */
-val Choque = Color(0xFFC62828)
+/** Color de los choques de horario: el error del tema. */
+@Composable
+fun Choque() = MaterialTheme.colorScheme.error
 
 private enum class Ventana { AVISOS, ACERCA }
 
@@ -99,10 +102,10 @@ fun App(e: Estado, vm: LunaViewModel, a: Acciones) {
                                 "Importar respaldo" to a.abrirArchivo,
                                 "Acerca de" to { ventana = Ventana.ACERCA },
                             ),
-                            color = Durazno,
+                            color = Arcanos.colores.durazno,
                         )
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = AzulNoche, titleContentColor = Durazno),
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Arcanos.colores.noche, titleContentColor = Arcanos.colores.durazno),
                 )
             },
             bottomBar = {
@@ -221,7 +224,7 @@ private fun PantallaDia(e: Estado, vm: LunaViewModel) {
                                     Text(
                                         (if (c.nivel == Conflictos.Nivel.CHOQUE) "⚠ " else "• ") + c.texto,
                                         Modifier.weight(1f),
-                                        color = if (c.nivel == Conflictos.Nivel.CHOQUE && !visto) Choque else Color.Unspecified,
+                                        color = if (c.nivel == Conflictos.Nivel.CHOQUE && !visto) Choque() else Color.Unspecified,
                                         style = MaterialTheme.typography.bodyMedium,
                                     )
                                     TextButton(onClick = { vm.visto(c.clave, !visto) }) { Text(if (visto) "Visto ✓" else "Visto") }
@@ -264,7 +267,7 @@ private fun PantallaDia(e: Estado, vm: LunaViewModel) {
         ExtendedFloatingActionButton(
             onClick = { sueltaAbierta = Suelta(Formato.nuevoId(), "", dia) to true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            containerColor = Durazno, contentColor = AzulNoche,
+            containerColor = Arcanos.colores.durazno, contentColor = Arcanos.colores.noche,
         ) { Text("+ Actividad") }
     }
 
@@ -310,13 +313,13 @@ private fun PantallaDia(e: Estado, vm: LunaViewModel) {
 @Composable
 private fun Semana(e: Estado, vm: LunaViewModel) {
     val lunes = e.dia.minusDays((e.dia.dayOfWeek.value - 1).toLong())
-    Row(Modifier.fillMaxWidth().background(AzulNoche).padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = { vm.moverDias(-7) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(32.dp)) { Text("«", color = Durazno) }
+    Row(Modifier.fillMaxWidth().background(Arcanos.colores.noche).padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = { vm.moverDias(-7) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(32.dp)) { Text("«", color = Arcanos.colores.durazno) }
         (0L..6L).forEach { n ->
             val d = lunes.plusDays(n)
             DiaSemana(d, e, Modifier.weight(1f)) { vm.irA(d) }
         }
-        TextButton(onClick = { vm.moverDias(7) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(32.dp)) { Text("»", color = Durazno) }
+        TextButton(onClick = { vm.moverDias(7) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(32.dp)) { Text("»", color = Arcanos.colores.durazno) }
     }
     if (e.dia != e.hoy) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
@@ -333,12 +336,12 @@ private fun DiaSemana(d: LocalDate, e: Estado, mod: Modifier, onClick: () -> Uni
     val sel = d == e.dia
     Column(
         mod.padding(2.dp)
-            .background(if (sel) Durazno else Color.Transparent, RoundedCornerShape(10.dp))
+            .background(if (sel) Arcanos.colores.durazno else Color.Transparent, RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        val c = if (sel) AzulNoche else Durazno
+        val c = if (sel) Arcanos.colores.noche else Arcanos.colores.durazno
         Text(Textos.inicial(d.dayOfWeek), color = c, style = MaterialTheme.typography.labelSmall)
         Text(
             "${d.dayOfMonth}", color = c, fontWeight = if (d == e.hoy) FontWeight.ExtraBold else FontWeight.Normal,
@@ -354,7 +357,8 @@ private fun DiaSemana(d: LocalDate, e: Estado, mod: Modifier, onClick: () -> Uni
                 prog.completo -> "✓"
                 else -> " "
             },
-            color = if (conf.any { it.nivel == Conflictos.Nivel.CHOQUE }) (if (sel) Choque else Color(0xFFFF8A80)) else c,
+            // La semana va siempre sobre noche (o durazno si está elegida): el error del oscuro o del claro, según el fondo.
+            color = if (conf.any { it.nivel == Conflictos.Nivel.CHOQUE }) (if (sel) ArcanosColores.claro.error else ArcanosColores.oscuro.error) else c,
             style = MaterialTheme.typography.labelSmall,
         )
     }
@@ -368,7 +372,7 @@ private fun FilaInstancia(i: Instancia, e: Estado, nivel: Conflictos.Nivel?, onC
     val barra = tipo?.let { colorDe(it.color) } ?: MaterialTheme.colorScheme.primary
     Card(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp).clickable(onClick = onClick),
-        border = if (nivel == Conflictos.Nivel.CHOQUE) BorderStroke(1.5.dp, Choque) else null,
+        border = if (nivel == Conflictos.Nivel.CHOQUE) BorderStroke(1.5.dp, Choque()) else null,
     ) {
         Row(Modifier.height(IntrinsicSize.Min).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(6.dp).fillMaxHeight().background(barra))
@@ -387,7 +391,7 @@ private fun FilaInstancia(i: Instancia, e: Estado, nivel: Conflictos.Nivel?, onC
                 if (i.nota.isNotBlank()) Text(i.nota, style = MaterialTheme.typography.bodySmall, maxLines = 2)
             }
             when (nivel) {
-                Conflictos.Nivel.CHOQUE -> Text("⚠", color = Choque, modifier = Modifier.padding(end = 12.dp))
+                Conflictos.Nivel.CHOQUE -> Text("⚠", color = Choque(), modifier = Modifier.padding(end = 12.dp))
                 Conflictos.Nivel.AVISO -> Text("•", color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(end = 12.dp))
                 null -> Spacer(Modifier.width(12.dp))
             }
@@ -439,7 +443,7 @@ private fun PantallaRevisar(e: Estado, vm: LunaViewModel) {
                                     Conflictos.Clase.CERCA -> "• Actividad cerca de un día marcado"
                                 },
                                 fontWeight = FontWeight.Bold,
-                                color = if (c.nivel == Conflictos.Nivel.CHOQUE) Choque else MaterialTheme.colorScheme.onSurface,
+                                color = if (c.nivel == Conflictos.Nivel.CHOQUE) Choque() else MaterialTheme.colorScheme.onSurface,
                                 style = MaterialTheme.typography.labelLarge,
                             )
                             Text(c.texto, style = MaterialTheme.typography.bodyMedium)
