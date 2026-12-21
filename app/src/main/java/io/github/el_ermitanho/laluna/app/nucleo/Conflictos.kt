@@ -6,7 +6,8 @@ import java.time.LocalDate
  * Avisos de conflicto de un día:
  *
  * - **Choque** ([Nivel.CHOQUE]): dos actividades del mismo día (sueltas o de tipos) con horas que se solapan
- *   (menos dos plantillas del mismo tipo y del mismo día marcado, que se pensaron juntas).
+ *   (menos dos plantillas del mismo tipo y del mismo día marcado, que se pensaron juntas, y las tomas de rutinas:
+ *   tomarse una pastilla o ponerse las gafas cabe dentro de cualquier otra actividad).
  * - **Cruce** ([Nivel.AVISO]): una actividad de «antes» o «después» de un tipo cae en un día marcado con otro tipo
  *   (o con otro tramo del mismo tipo). Ej.: «Deshacer maleta» (1 día después del viaje) cae en un día de Trabajo.
  * - **Cerca** ([Nivel.AVISO]): una actividad suelta cae en los días de antes/después que cubre un tipo
@@ -46,7 +47,7 @@ object Conflictos {
     }
 
     fun solapes(d: LocalDate, inst: List<Instancia>): List<Conflicto> {
-        val conHora = inst.filter { !it.franja.todoElDia }
+        val conHora = inst.filter { !it.franja.todoElDia && !it.esRutina }
         val r = ArrayList<Conflicto>()
         for (i in conHora.indices) for (j in i + 1 until conHora.size) {
             val a = conHora[i]

@@ -63,6 +63,7 @@ import io.github.el_ermitanho.laluna.app.nucleo.Agenda
 import io.github.el_ermitanho.laluna.app.nucleo.Conflictos
 import io.github.el_ermitanho.laluna.app.nucleo.Formato
 import io.github.el_ermitanho.laluna.app.nucleo.Instancia
+import io.github.el_ermitanho.laluna.app.nucleo.Rutina
 import io.github.el_ermitanho.laluna.app.nucleo.Suelta
 import io.github.el_ermitanho.laluna.app.nucleo.Textos
 import java.time.LocalDate
@@ -174,6 +175,7 @@ private fun PantallaDia(e: Estado, vm: LunaViewModel) {
 
     var sueltaAbierta by remember { mutableStateOf<Pair<Suelta, Boolean>?>(null) }
     var instanciaAbierta by remember { mutableStateOf<Instancia?>(null) }
+    var rutinaAbierta by remember { mutableStateOf<Pair<Rutina, Boolean>?>(null) }
     var quitarTipo by remember { mutableStateOf<String?>(null) }
     var verOmitidas by remember { mutableStateOf(false) }
 
@@ -237,7 +239,7 @@ private fun PantallaDia(e: Estado, vm: LunaViewModel) {
             if (visibles.isEmpty()) {
                 item {
                     Text(
-                        if (d.tipos.isEmpty() && d.sueltas.isEmpty())
+                        if (d.tipos.isEmpty() && d.sueltas.isEmpty() && d.rutinas.isEmpty())
                             "Agrega actividades con «+ Actividad», o crea tipos de día (Viaje, Trabajo…) en la pestaña «Tipos de día» para que sus actividades se carguen solas."
                         else "Nada para este día.",
                         Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium,
@@ -272,9 +274,39 @@ private fun PantallaDia(e: Estado, vm: LunaViewModel) {
     }
 
     sueltaAbierta?.let { (s, nueva) ->
-        DialogoSuelta(s, nueva, vm::guardarSuelta, { vm.borrarSuelta(s.id) }) { sueltaAbierta = null }
+        DialogoSuelta(s, nueva, vm::guardarSuelta, { vm.borrarSuelta(s.id) }, { sueltaAbierta = null }) { titulo ->
+            sueltaAbierta = null
+            val hora = s.franja.inicio ?: (8 * 60)
+            rutinaAbierta = Rutina(Formato.nuevoId(), titulo, listOf(hora), desde = dia) to true
+        }
     }
-    instanciaAbierta?.let { i ->
+    rutinaAbierta?.let { (r, nueva) ->
+        DialogoRutina(r, nueva, vm::guardarRutina, { vm.borrarRutina(r.id) }) { rutinaAbierta = null }
+    }
+    instanciaAbierta?.takeIf { it.esRutina }?.let { i ->
+        val r = i.rutinaId?.let { d.rutina(it) }
+        AlertDialog(
+            onDismissRequest = { instanciaAbierta = null },
+            title = { Text(i.titulo) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(Textos.franja(i.franja) + " · " + (Textos.origen(i, d) ?: ""))
+                    if (r != null) Text("${Textos.rutina(r)}: ${Textos.horas(r.horasOrdenadas)}.", style = MaterialTheme.typography.bodySmall)
+                    if (i.nota.isNotBlank()) Text(i.nota, style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { vm.omitir(i.clave); instanciaAbierta = null }) { Text("Quitar solo esta vez") }
+            },
+            dismissButton = {
+                Row {
+                    if (r != null) TextButton(onClick = { instanciaAbierta = null; rutinaAbierta = r to false }) { Text("Editar") }
+                    TextButton(onClick = { instanciaAbierta = null }) { Text("Cerrar") }
+                }
+            },
+        )
+    }
+    instanciaAbierta?.takeIf { !it.esRutina }?.let { i ->
         val t = i.tipoId?.let { d.tipo(it) }
         AlertDialog(
             onDismissRequest = { instanciaAbierta = null },

@@ -55,6 +55,33 @@ data class Plantilla(
     val nota: String = "",
 )
 
+/**
+ * Rutina: algo que se hace varias veces al día (tomar un medicamento, ponerse las gafas…).
+ * Cada hora de [horas] (minutos desde la medianoche) es una toma con su propio check y aviso.
+ * Se repite los [dias] de la semana, desde [desde] y hasta [hasta] (incluidos; null = sin límite).
+ */
+data class Rutina(
+    val id: String,
+    val titulo: String,
+    val horas: List<Int>,
+    val dias: Set<DayOfWeek> = DayOfWeek.entries.toSet(),
+    val desde: LocalDate? = null,
+    val hasta: LocalDate? = null,
+    val nota: String = "",
+) {
+    init {
+        require(horas.isNotEmpty()) { "Una rutina necesita al menos una hora" }
+        require(horas.all { it in 0 until Franja.MINUTOS_DIA }) { "Hora fuera del día" }
+        require(dias.isNotEmpty()) { "Una rutina necesita al menos un día de la semana" }
+    }
+
+    /** Horas ordenadas y sin repetir. */
+    val horasOrdenadas: List<Int> get() = horas.distinct().sorted()
+
+    fun aplica(d: LocalDate): Boolean =
+        d.dayOfWeek in dias && (desde == null || !d.isBefore(desde)) && (hasta == null || !d.isAfter(hasta))
+}
+
 /** Repetición de un tipo de día. */
 sealed class Repeticion {
     abstract val desde: LocalDate?
@@ -122,6 +149,7 @@ data class TipoDia(
 data class Datos(
     val sueltas: List<Suelta> = emptyList(),
     val tipos: List<TipoDia> = emptyList(),
+    val rutinas: List<Rutina> = emptyList(),
     /** Claves de las instancias marcadas como hechas (ver [Instancia.clave]). */
     val hechas: Set<String> = emptySet(),
     /** Claves de instancias de tipos que se quitaron solo ese día. */
@@ -130,6 +158,7 @@ data class Datos(
     val vistos: Set<String> = emptySet(),
 ) {
     fun tipo(id: String) = tipos.firstOrNull { it.id == id }
+    fun rutina(id: String) = rutinas.firstOrNull { it.id == id }
 }
 
 /** Una actividad ya calculada para un día. */
@@ -146,11 +175,18 @@ data class Instancia(
     val ancla: LocalDate? = null,
     val desplazamiento: Int = 0,
     val sueltaId: String? = null,
+    /** Rutina de la que sale; [toma] (desde 1) de [tomas] del día. */
+    val rutinaId: String? = null,
+    val toma: Int = 0,
+    val tomas: Int = 0,
 ) {
     val esSuelta get() = sueltaId != null
+    val esRutina get() = rutinaId != null
 
     companion object {
         fun claveSuelta(id: String) = "s:$id"
         fun claveTipo(tipoId: String, plantillaId: String, ancla: LocalDate) = "t:$tipoId:$plantillaId:$ancla"
+        /** La hora va en minutos (sin «:») para que la fecha siga siendo lo último de la clave. */
+        fun claveRutina(rutinaId: String, hora: Int, fecha: LocalDate) = "r:$rutinaId:$hora:$fecha"
     }
 }

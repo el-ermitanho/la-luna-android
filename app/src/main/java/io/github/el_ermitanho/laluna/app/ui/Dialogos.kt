@@ -33,14 +33,21 @@ import io.github.el_ermitanho.laluna.app.nucleo.Datos
 import io.github.el_ermitanho.laluna.app.nucleo.Plantilla
 import io.github.el_ermitanho.laluna.app.nucleo.Recordatorios
 import io.github.el_ermitanho.laluna.app.nucleo.Repeticion
+import io.github.el_ermitanho.laluna.app.nucleo.Rutina
 import io.github.el_ermitanho.laluna.app.nucleo.Suelta
 import io.github.el_ermitanho.laluna.app.nucleo.Textos
 import java.time.DayOfWeek
 import java.time.LocalDate
 
-/** Crear o editar una actividad suelta. */
+/**
+ * Crear o editar una actividad suelta. Si es nueva y llega [aRutina], ofrece pasarla a «varias veces al día»
+ * (con el título ya escrito).
+ */
 @Composable
-fun DialogoSuelta(inicial: Suelta, nueva: Boolean, guardar: (Suelta) -> Unit, borrar: () -> Unit, cerrar: () -> Unit) {
+fun DialogoSuelta(
+    inicial: Suelta, nueva: Boolean, guardar: (Suelta) -> Unit, borrar: () -> Unit, cerrar: () -> Unit,
+    aRutina: ((String) -> Unit)? = null,
+) {
     val ctx = LocalContext.current
     var titulo by remember { mutableStateOf(inicial.titulo) }
     var fecha by remember { mutableStateOf(inicial.fecha) }
@@ -52,6 +59,11 @@ fun DialogoSuelta(inicial: Suelta, nueva: Boolean, guardar: (Suelta) -> Unit, bo
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(titulo, { titulo = it }, Modifier.fillMaxWidth(), label = { Text("¿Qué hay que hacer?") }, singleLine = true)
+                if (nueva && aRutina != null) {
+                    OutlinedButton(onClick = { aRutina(titulo.trim()) }, Modifier.fillMaxWidth()) {
+                        Text("Varias veces al día (medicamento, gafas…) →")
+                    }
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Día: ")
                     OutlinedButton(onClick = { elegirFecha(ctx, fecha) { fecha = it } }) { Text(Textos.fechaLarga(fecha)) }
@@ -64,6 +76,70 @@ fun DialogoSuelta(inicial: Suelta, nueva: Boolean, guardar: (Suelta) -> Unit, bo
             TextButton(onClick = { guardar(inicial.copy(titulo = titulo.trim(), fecha = fecha, franja = franja, nota = nota.trim())); cerrar() }, enabled = titulo.isNotBlank()) {
                 Text("Guardar")
             }
+        },
+        dismissButton = {
+            Row {
+                if (!nueva) TextButton(onClick = { borrar(); cerrar() }) { Text("Borrar") }
+                TextButton(onClick = cerrar) { Text("Cancelar") }
+            }
+        },
+    )
+}
+
+/** Crear o editar una rutina: varias horas al día, ciertos días de la semana, con fecha final opcional. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun DialogoRutina(inicial: Rutina, nueva: Boolean, guardar: (Rutina) -> Unit, borrar: () -> Unit, cerrar: () -> Unit) {
+    val ctx = LocalContext.current
+    var titulo by remember { mutableStateOf(inicial.titulo) }
+    var horas by remember { mutableStateOf(inicial.horasOrdenadas) }
+    var dias by remember { mutableStateOf(inicial.dias) }
+    var hasta by remember { mutableStateOf(inicial.hasta) }
+    var nota by remember { mutableStateOf(inicial.nota) }
+    val desde = inicial.desde
+    val valida = titulo.isNotBlank() && horas.isNotEmpty() && dias.isNotEmpty()
+    AlertDialog(
+        onDismissRequest = cerrar,
+        title = { Text(if (nueva) "Varias veces al día" else titulo.ifBlank { "Rutina" }) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(titulo, { titulo = it }, Modifier.fillMaxWidth(), label = { Text("¿Qué hay que hacer?") },
+                    placeholder = { Text("Tomar medicamento, ponerme las gafas…") }, singleLine = true)
+                Text("¿A qué horas?", style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    horas.forEach { h ->
+                        FilterChip(selected = true, onClick = { horas = horas - h }, label = { Text(Textos.hora(h) + "  ×") })
+                    }
+                    OutlinedButton(onClick = {
+                        val propuesta = horas.lastOrNull()?.let { (it + 6 * 60).coerceAtMost(23 * 60) } ?: (8 * 60)
+                        elegirHora(ctx, propuesta) { m -> horas = (horas + m).distinct().sorted() }
+                    }) { Text("+ Hora") }
+                }
+                if (horas.isEmpty()) Text("Agrega al menos una hora.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                Text("¿Qué días?", style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    DayOfWeek.entries.forEach { d ->
+                        FilterChip(selected = d in dias, onClick = { dias = if (d in dias) dias - d else dias + d }, label = { Text(Textos.inicial(d)) })
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(hasta != null, { hasta = if (it) (desde ?: LocalDate.now()).plusDays(7) else null })
+                    Spacer(Modifier.width(8.dp))
+                    val h = hasta
+                    if (h != null) OutlinedButton(onClick = { elegirFecha(ctx, h) { hasta = it } }) { Text("Hasta ${Textos.fechaCorta(h)}") }
+                    else Text("Sin fecha final")
+                }
+                desde?.let { Text("Desde ${Textos.fechaLarga(it)}.", style = MaterialTheme.typography.bodySmall) }
+                OutlinedTextField(nota, { nota = it }, Modifier.fillMaxWidth(), label = { Text("Nota (opcional, p. ej. la dosis)") }, maxLines = 4)
+                Text("Cada hora es un check aparte en el día y, si tienes los avisos activados, un aviso aparte.",
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = valida, onClick = {
+                val h = hasta?.takeIf { desde == null || !it.isBefore(desde) }
+                guardar(inicial.copy(titulo = titulo.trim(), horas = horas, dias = dias, hasta = h, nota = nota.trim())); cerrar()
+            }) { Text("Guardar") }
         },
         dismissButton = {
             Row {
@@ -242,7 +318,7 @@ fun DialogoImportar(d: Datos, confirmar: (Boolean) -> Unit) {
         onDismissRequest = { confirmar(false) },
         title = { Text("¿Cargar el respaldo?") },
         text = {
-            Text("Trae ${d.tipos.size} tipos de día y ${d.sueltas.size} actividades sueltas. Reemplaza todo lo que hay ahora en La Luna (exporta antes un respaldo si quieres guardarlo).")
+            Text("Trae ${d.tipos.size} tipos de día, ${d.sueltas.size} actividades sueltas y ${d.rutinas.size} rutinas. Reemplaza todo lo que hay ahora en La Luna (exporta antes un respaldo si quieres guardarlo).")
         },
         confirmButton = { TextButton(onClick = { confirmar(true) }) { Text("Reemplazar") } },
         dismissButton = { TextButton(onClick = { confirmar(false) }) { Text("Cancelar") } },

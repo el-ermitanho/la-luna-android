@@ -55,8 +55,22 @@ object Textos {
         return base + (r.hasta?.let { " hasta ${diaMes(it)} ${it.year}" } ?: "")
     }
 
-    /** De dónde sale una instancia: «Viaje · 1 día antes (vie 28 nov)», «Trabajo», o null si es suelta. */
+    /** «08:00, 14:00 y 20:00» */
+    fun horas(l: List<Int>): String {
+        val t = l.map(::hora)
+        return if (t.size <= 1) t.joinToString() else t.dropLast(1).joinToString(", ") + " y " + t.last()
+    }
+
+    /** «3 veces al día · todos los días», «2 veces al día · L a V · hasta 31 dic 2026» */
+    fun rutina(r: Rutina): String {
+        val n = r.horasOrdenadas.size
+        return (if (n == 1) "1 vez al día" else "$n veces al día") + " · " + diasSemana(r.dias) +
+            (r.hasta?.let { " · hasta ${diaMes(it)} ${it.year}" } ?: "")
+    }
+
+    /** De dónde sale una instancia: «Viaje · 1 día antes (vie 28 nov)», «Trabajo», «Toma 2 de 3», o null si es suelta. */
     fun origen(i: Instancia, datos: Datos): String? {
+        if (i.esRutina) return if (i.tomas > 1) "${i.toma} de ${i.tomas} del día" else "Cada día"
         val t = i.tipoId?.let { datos.tipo(it) } ?: return null
         if (i.desplazamiento == 0 || i.ancla == null) return t.nombre
         return "${t.nombre} · ${desplazamiento(i.desplazamiento)} (${fechaCorta(i.ancla)})"

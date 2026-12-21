@@ -15,7 +15,9 @@ import java.util.UUID
  *            "repeticiones":[{"clase":"cada","inicio":"2026-11-28","cada":15}],
  *            "excepciones":["2026-12-13"]}],
  *  "sueltas":[{"id":"s1","titulo":"Cita médica","fecha":"2026-11-27","inicio":"09:00","fin":"10:00","nota":""}],
- *  "hechas":["s:s1"],"omitidas":[],"vistos":[]}
+ *  "rutinas":[{"id":"r1","titulo":"Tomar medicamento","horas":["08:00","14:00","20:00"],"dias":[1,2,3,4,5,6,7],
+ *              "desde":"2026-12-14","hasta":"2026-12-31"}],
+ *  "hechas":["s:s1","r:r1:480:2026-12-14"],"omitidas":[],"vistos":[]}
  * ```
  * Las horas van como "HH:MM" (fin puede ser "24:00"); sin "inicio" = todo el día. Días de la semana: 1 = lunes … 7 = domingo.
  */
@@ -30,6 +32,7 @@ object Formato {
             "version" to VERSION,
             "tipos" to d.tipos.map(::tipoAMapa),
             "sueltas" to d.sueltas.map(::sueltaAMapa),
+            "rutinas" to d.rutinas.map(::rutinaAMapa),
             "hechas" to d.hechas.sorted(),
             "omitidas" to d.omitidas.sorted(),
             "vistos" to d.vistos.sorted(),
@@ -40,10 +43,11 @@ object Formato {
     fun deJson(texto: String): Datos {
         val raiz = Json.parse(texto.trim().removePrefix("﻿")) as? Map<*, *> ?: throw IllegalArgumentException("No es un objeto JSON")
         if (raiz["app"] != null && raiz["app"] != "la-luna") throw IllegalArgumentException("Este JSON es de otra app (${raiz["app"]})")
-        if (raiz["tipos"] == null && raiz["sueltas"] == null) throw IllegalArgumentException("No tiene tipos ni actividades de La Luna")
+        if (raiz["tipos"] == null && raiz["sueltas"] == null && raiz["rutinas"] == null) throw IllegalArgumentException("No tiene tipos ni actividades de La Luna")
         return Datos(
             sueltas = lista(raiz["sueltas"]).mapNotNull { runCatching { sueltaDeMapa(it as Map<*, *>) }.getOrNull() },
             tipos = lista(raiz["tipos"]).mapNotNull { runCatching { tipoDeMapa(it as Map<*, *>) }.getOrNull() },
+            rutinas = lista(raiz["rutinas"]).mapNotNull { runCatching { rutinaDeMapa(it as Map<*, *>) }.getOrNull() },
             hechas = textos(raiz["hechas"]),
             omitidas = textos(raiz["omitidas"]),
             vistos = textos(raiz["vistos"]),
@@ -95,6 +99,27 @@ object Formato {
         titulo = (m["titulo"] as String),
         fecha = LocalDate.parse(m["fecha"] as String),
         franja = franjaDeMapa(m),
+        nota = (m["nota"] as? String).orEmpty(),
+    )
+
+    private fun rutinaAMapa(r: Rutina): Map<String, Any?> = linkedMapOf<String, Any?>(
+        "id" to r.id, "titulo" to r.titulo,
+        "horas" to r.horasOrdenadas.map(::horaATexto),
+        "dias" to r.dias.map { it.value }.sorted(),
+    ).also { m ->
+        r.desde?.let { m["desde"] = it.toString() }
+        r.hasta?.let { m["hasta"] = it.toString() }
+        if (r.nota.isNotEmpty()) m["nota"] = r.nota
+    }
+
+    private fun rutinaDeMapa(m: Map<*, *>) = Rutina(
+        id = (m["id"] as? String)?.takeIf { it.isNotBlank() } ?: nuevoId(),
+        titulo = m["titulo"] as String,
+        horas = lista(m["horas"]).mapNotNull { textoAHora(it as? String)?.takeIf { h -> h < Franja.MINUTOS_DIA } }.distinct().sorted(),
+        dias = lista(m["dias"]).mapNotNull { (it as? Number)?.toInt()?.takeIf { v -> v in 1..7 }?.let(DayOfWeek::of) }.toSet()
+            .ifEmpty { DayOfWeek.entries.toSet() },
+        desde = (m["desde"] as? String)?.let(LocalDate::parse),
+        hasta = (m["hasta"] as? String)?.let(LocalDate::parse),
         nota = (m["nota"] as? String).orEmpty(),
     )
 
