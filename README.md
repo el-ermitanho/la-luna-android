@@ -20,7 +20,7 @@ La Luna rige los ciclos: lo que vuelve cada semana o cada quince días, y lo que
   - • **Cae en otro día marcado**: una actividad de antes/después cae en un día de otro tipo (el «Deshacer maleta» del viaje cae en un día de Trabajo) o en otro tramo del mismo tipo (dos viajes muy seguidos).
   - • **Actividad cerca de un día marcado**: tienes una actividad suelta en los días de antes/después de un tipo (una cita médica el día antes del viaje).
 - **Avisos** (opcionales, ⋮ → Avisos): notificación antes de cada actividad con hora (a la hora, 5, 10, 15, 30 o 60 min antes) y **resumen del día** por la mañana con los choques. Las hechas no avisan.
-- **Respaldo**: ⋮ → Exportar respaldo (archivo JSON para guardar o enviar) e Importar respaldo (o compartir/abrir el `.json` con La Luna). Formato en `nucleo/Formato.kt`.
+- **Respaldo**: ⋮ → Exportar respaldo (archivo JSON para guardar o enviar) e Importar respaldo (o compartir/abrir el `.json` con La Luna). Al importar eliges **Agregar** (conserva lo que tienes; lo que ya existe con el mismo id se actualiza, sin duplicar) o **Reemplazar** (borra lo actual). Sirve para cargar un plan armado en otra parte. Formato en `nucleo/Formato.kt`.
 
 ## Cómo usarla
 
