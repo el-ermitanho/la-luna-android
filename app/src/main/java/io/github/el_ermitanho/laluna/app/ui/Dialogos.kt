@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.github.el_ermitanho.arcanos.ui.ArcanosEspacios
 import io.github.el_ermitanho.laluna.app.nucleo.Datos
 import io.github.el_ermitanho.laluna.app.nucleo.Plantilla
 import io.github.el_ermitanho.laluna.app.nucleo.Recordatorios
@@ -313,15 +314,21 @@ fun DialogoAvisos(actual: Recordatorios.Ajustes, a: Acciones, guardar: (Recordat
 }
 
 @Composable
-fun DialogoImportar(d: Datos, confirmar: (Boolean) -> Unit) {
+fun DialogoImportar(d: Datos, elegir: (Importar) -> Unit) {
     AlertDialog(
-        onDismissRequest = { confirmar(false) },
-        title = { Text("¿Cargar el respaldo?") },
+        onDismissRequest = { elegir(Importar.CANCELAR) },
+        title = { Text("¿Qué hago con el archivo?") },
         text = {
-            Text("Trae ${Textos.cantidad(d.tipos.size, "tipo de día", "tipos de día")}, ${Textos.cantidad(d.sueltas.size, "actividad suelta", "actividades sueltas")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}. Reemplaza todo lo que hay ahora en La Luna (exporta antes un respaldo si quieres guardarlo).")
+            Column(verticalArrangement = Arrangement.spacedBy(ArcanosEspacios.Esp2)) {
+                Text("Trae ${Textos.cantidad(d.tipos.size, "tipo de día", "tipos de día")}, ${Textos.cantidad(d.sueltas.size, "actividad", "actividades")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}.")
+                Text("Agregar conserva lo que ya tienes. Reemplazar borra todo lo actual.")
+            }
         },
-        confirmButton = { TextButton(onClick = { confirmar(true) }) { Text("Reemplazar") } },
-        dismissButton = { TextButton(onClick = { confirmar(false) }) { Text("Cancelar") } },
+        confirmButton = { TextButton(onClick = { elegir(Importar.AGREGAR) }) { Text("Agregar") } },
+        dismissButton = {
+            TextButton(onClick = { elegir(Importar.CANCELAR) }) { Text("Cancelar") }
+            TextButton(onClick = { elegir(Importar.REEMPLAZAR) }) { Text("Reemplazar", color = MaterialTheme.colorScheme.error) }
+        },
     )
 }
 

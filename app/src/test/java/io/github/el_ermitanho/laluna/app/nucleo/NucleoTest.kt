@@ -527,3 +527,42 @@ class RutinaTest {
         assertEquals(1, Formato.deJson("""{"rutinas":[{"titulo":"Gafas","horas":["09:00"]}]}""").rutinas.size)
     }
 }
+
+class AgregarTest {
+    private val cita = Suelta("cita", "Cita médica", f("2027-01-05"), Franja.hora(9))
+    private val actual = Datos(
+        sueltas = listOf(cita, Suelta("plan-1", "Capítulo 1", f("2027-01-04"))),
+        tipos = listOf(viaje(), trabajo()),
+        rutinas = listOf(Rutina("gafas", "Ponerme las gafas", listOf(540))),
+        hechas = setOf("s:plan-1"), omitidas = setOf("t:trabajo:correo:2027-01-04"), vistos = setOf("cerca:2027-01-05:x"),
+    )
+    private val plan = Datos(
+        sueltas = listOf(Suelta("plan-1", "Capítulo 1", f("2027-01-11")), Suelta("plan-2", "Capítulo 2", f("2027-01-12"))),
+        rutinas = listOf(Rutina("ingles", "Inglés", listOf(1260))),
+    )
+
+    @Test fun `agrega sin tocar lo que ya habia`() {
+        val x = Agenda.agregar(actual, plan)
+        assertEquals(actual.tipos, x.tipos)
+        assertEquals(cita, x.sueltas.first())
+        assertEquals(listOf("cita", "plan-1", "plan-2"), x.sueltas.map { it.id })
+        assertEquals(listOf("gafas", "ingles"), x.rutinas.map { it.id })
+        assertEquals(actual.omitidas, x.omitidas)
+        assertEquals(actual.vistos, x.vistos)
+    }
+
+    @Test fun `lo repetido se actualiza y conserva lo hecho`() {
+        val x = Agenda.agregar(actual, plan)
+        assertEquals(f("2027-01-11"), x.sueltas.first { it.id == "plan-1" }.fecha)
+        assertTrue("s:plan-1" in x.hechas)
+    }
+
+    @Test fun `importar dos veces no duplica`() {
+        val una = Agenda.agregar(actual, plan)
+        assertEquals(una, Agenda.agregar(una, plan))
+    }
+
+    @Test fun `sobre una app vacia queda igual al archivo`() {
+        assertEquals(plan, Agenda.agregar(Datos(), plan))
+    }
+}

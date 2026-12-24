@@ -24,6 +24,9 @@ import kotlinx.coroutines.launch
 
 enum class Pestana { DIA, TIPOS, REVISAR }
 
+/** Qué hacer con el archivo que llegó: sumarlo a lo que hay, cargarlo en lugar de lo que hay, o nada. */
+enum class Importar { AGREGAR, REEMPLAZAR, CANCELAR }
+
 data class Estado(
     val datos: Datos = Datos(),
     val hoy: LocalDate = LocalDate.now(),
@@ -33,7 +36,7 @@ data class Estado(
     /** Tipo abierto en el editor (copia de trabajo; null = ninguno). */
     val editando: TipoDia? = null,
     val avisos: Recordatorios.Ajustes = Recordatorios.Ajustes(),
-    /** Respaldo que llegó y espera confirmación para reemplazar. */
+    /** Respaldo que llegó y espera confirmación para agregar o reemplazar. */
     val porImportar: Datos? = null,
     val mensaje: String? = null,
 )
@@ -137,14 +140,14 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun confirmarImportar(si: Boolean) {
+    fun confirmarImportar(modo: Importar) {
         val d = _estado.value.porImportar ?: return
         _estado.update { it.copy(porImportar = null) }
-        if (si) {
-            cambiar { d }
-            Registro.evento("IMPORTAR", "hecho", "tipos" to d.tipos.size, "sueltas" to d.sueltas.size, "rutinas" to d.rutinas.size)
-            mensaje("Respaldo cargado: ${Textos.cantidad(d.tipos.size, "tipo", "tipos")}, ${Textos.cantidad(d.sueltas.size, "actividad", "actividades")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}.")
-        }
+        if (modo == Importar.CANCELAR) return
+        val agregar = modo == Importar.AGREGAR
+        cambiar { if (agregar) Agenda.agregar(it, d) else d }
+        Registro.evento("IMPORTAR", if (agregar) "agregado" else "reemplazado", "tipos" to d.tipos.size, "sueltas" to d.sueltas.size, "rutinas" to d.rutinas.size)
+        mensaje("${if (agregar) "Agregado a lo que tenías" else "Respaldo cargado"}: ${Textos.cantidad(d.tipos.size, "tipo", "tipos")}, ${Textos.cantidad(d.sueltas.size, "actividad", "actividades")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}.")
     }
 
     private companion object {
