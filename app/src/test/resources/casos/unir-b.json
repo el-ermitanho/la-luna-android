@@ -1,0 +1,138 @@
+{
+ "app": "la-luna",
+ "version": 1,
+ "tipos": [
+  {
+   "id": "trabajo",
+   "nombre": "Trabajo",
+   "color": "#5B6BBF",
+   "agrupar": true,
+   "plantillas": [
+    {
+     "id": "jornada",
+     "titulo": "Jornada",
+     "dias": 0,
+     "inicio": "08:00",
+     "fin": "17:00"
+    },
+    {
+     "id": "correo",
+     "titulo": "Revisar correo",
+     "dias": 0,
+     "inicio": "08:00"
+    }
+   ],
+   "fechas": [],
+   "repeticiones": [
+    {
+     "clase": "semanal",
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "desde": "2026-12-01",
+     "hasta": "2027-01-08"
+    }
+   ],
+   "excepciones": [
+    "2026-12-25",
+    "2027-01-01"
+   ]
+  },
+  {
+   "id": "turno",
+   "nombre": "Turno de noche",
+   "color": "#4E9A7A",
+   "agrupar": false,
+   "plantillas": [
+    {
+     "id": "dormir",
+     "titulo": "Dormir de día",
+     "dias": 1,
+     "inicio": "09:00",
+     "fin": "13:00"
+    },
+    {
+     "id": "cena",
+     "titulo": "Preparar cena",
+     "dias": -2
+    }
+   ],
+   "fechas": [
+    "2026-12-29",
+    "2026-12-30",
+    "2027-02-28"
+   ],
+   "repeticiones": [],
+   "excepciones": []
+  }
+ ],
+ "rutinas": [
+  {
+   "id": "med",
+   "titulo": "Medicamento, editado en B",
+   "horas": [
+    "20:00",
+    "08:00",
+    "14:00",
+    "08:00"
+   ],
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "desde": "2026-12-26",
+   "hasta": "2026-12-31",
+   "nota": "1 pastilla"
+  }
+ ],
+ "sueltas": [
+  {
+   "id": "igual",
+   "titulo": "Igual",
+   "fecha": "2027-01-04"
+  },
+  {
+   "id": "editada-a",
+   "titulo": "Versión vieja",
+   "fecha": "2027-01-05"
+  },
+  {
+   "id": "borrada-a",
+   "titulo": "La borró A",
+   "fecha": "2027-01-07"
+  },
+  {
+   "id": "nueva-b",
+   "titulo": "Nueva en B",
+   "fecha": "2027-01-08"
+  }
+ ],
+ "hechas": [
+  "s:editada-a",
+  "s:nueva-b"
+ ],
+ "omitidas": [
+  "t:trabajo:correo:2027-01-04"
+ ],
+ "vistos": [],
+ "cambios": {
+  "suelta:editada-a": 200,
+  "suelta:borrada-b": 200,
+  "suelta:revive": 400,
+  "suelta:borrada-a": 150,
+  "suelta:nueva-b": 350,
+  "hecha:s:igual": 200,
+  "hecha:s:nueva-b": 360,
+  "rutina:med": 200,
+  "tipo:viaje": 50
+ }
+}

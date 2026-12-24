@@ -528,7 +528,7 @@ class RutinaTest {
     }
 }
 
-class AgregarTest {
+class CambiosTest {
     private val cita = Suelta("cita", "Cita médica", f("2027-01-05"), Franja.hora(9))
     private val actual = Datos(
         sueltas = listOf(cita, Suelta("plan-1", "Capítulo 1", f("2027-01-04"))),
@@ -541,28 +541,52 @@ class AgregarTest {
         rutinas = listOf(Rutina("ingles", "Inglés", listOf(1260))),
     )
 
-    @Test fun `agrega sin tocar lo que ya habia`() {
-        val x = Agenda.agregar(actual, plan)
+    @Test fun `un plan sin fechas se agrega sin tocar lo que ya habia`() {
+        val x = Cambios.unir(actual, plan, 100)
         assertEquals(actual.tipos, x.tipos)
-        assertEquals(cita, x.sueltas.first())
         assertEquals(listOf("cita", "plan-1", "plan-2"), x.sueltas.map { it.id })
+        assertEquals(cita, x.sueltas.first())
+        assertEquals("lo repetido se actualiza", f("2027-01-11"), x.sueltas[1].fecha)
+        assertTrue("y conserva lo hecho", "s:plan-1" in x.hechas)
         assertEquals(listOf("gafas", "ingles"), x.rutinas.map { it.id })
         assertEquals(actual.omitidas, x.omitidas)
         assertEquals(actual.vistos, x.vistos)
+        assertEquals(mapOf("suelta:plan-1" to 100L, "suelta:plan-2" to 100L, "rutina:ingles" to 100L), x.cambios)
     }
 
-    @Test fun `lo repetido se actualiza y conserva lo hecho`() {
-        val x = Agenda.agregar(actual, plan)
-        assertEquals(f("2027-01-11"), x.sueltas.first { it.id == "plan-1" }.fecha)
-        assertTrue("s:plan-1" in x.hechas)
+    @Test fun `importar dos veces no duplica ni cambia fechas`() {
+        val una = Cambios.unir(actual, plan, 100)
+        assertEquals(una, Cambios.unir(una, plan, 200))
     }
 
-    @Test fun `importar dos veces no duplica`() {
-        val una = Agenda.agregar(actual, plan)
-        assertEquals(una, Agenda.agregar(una, plan))
+    @Test fun `sellar marca lo nuevo, lo editado y lo quitado`() {
+        var d = Cambios.sellar(actual, Agenda.guardarSuelta(actual, cita.copy(titulo = "Odontólogo")), 10)
+        d = Cambios.sellar(d, Agenda.alternarHecha(d, "s:cita"), 20)
+        d = Cambios.sellar(d, Agenda.borrarSuelta(d, "plan-1"), 30)
+        assertEquals(mapOf("suelta:cita" to 10L, "hecha:s:cita" to 20L, "suelta:plan-1" to 30L, "hecha:s:plan-1" to 30L), d.cambios)
+        assertEquals("sin cambios no sella", d, Cambios.sellar(d, d, 99))
     }
 
-    @Test fun `sobre una app vacia queda igual al archivo`() {
-        assertEquals(plan, Agenda.agregar(Datos(), plan))
+    @Test fun `entre dos copias gana lo mas reciente, tambien al borrar y desmarcar`() {
+        val base = Cambios.sellar(Datos(), actual, 1)
+        fun con(t: Long, g: (Datos) -> Datos) = Cambios.sellar(base, g(base), t)
+        val celular = con(10) { Agenda.borrarSuelta(it, "cita") }.let { Cambios.sellar(it, Agenda.alternarHecha(it, "s:plan-1"), 12) }
+        val pc = con(11) { Agenda.guardarRutina(it, Rutina("gafas", "Gafas", listOf(600))) }
+        for (x in listOf(Cambios.unir(celular, pc, 50), Cambios.unir(pc, celular, 50))) {
+            assertEquals(listOf("plan-1"), x.sueltas.map { it.id })
+            assertTrue("se desmarcó", x.hechas.isEmpty())
+            assertEquals("Gafas", x.rutina("gafas")!!.titulo)
+        }
+        // Editarla después de que la borraron la devuelve.
+        val editada = con(20) { Agenda.guardarSuelta(it, cita.copy(titulo = "Nueva hora")) }
+        assertEquals("Nueva hora", Cambios.unir(celular, editada, 50).sueltas.first { it.id == "cita" }.titulo)
+    }
+
+    @Test fun `las fechas van en el respaldo y las viejas de lo borrado se limpian`() {
+        val d = Cambios.sellar(actual, Agenda.borrarSuelta(actual, "cita"), 1_766_600_000_000)
+        assertEquals(d, Formato.deJson(Formato.aJson(d)))
+        assertFalse(Formato.aJson(actual).contains("cambios"))
+        assertEquals(d, Cambios.limpiar(d, 1_766_600_000_000))
+        assertTrue(Cambios.limpiar(d, 1_766_600_000_001).cambios.isEmpty())
     }
 }

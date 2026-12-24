@@ -156,6 +156,8 @@ data class Datos(
     val omitidas: Set<String> = emptySet(),
     /** Claves de avisos de conflicto que ya se revisaron (no vuelven a la lista «Revisar»). */
     val vistos: Set<String> = emptySet(),
+    /** Cuándo cambió o se borró cada cosa (epoch ms), para unir copias. Ver [Cambios]. */
+    val cambios: Map<String, Long> = emptyMap(),
 ) {
     fun tipo(id: String) = tipos.firstOrNull { it.id == id }
     fun rutina(id: String) = rutinas.firstOrNull { it.id == id }

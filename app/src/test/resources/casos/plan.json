@@ -1,0 +1,36 @@
+{
+ "app": "la-luna",
+ "version": 1,
+ "sueltas": [
+  {
+   "id": "igual",
+   "titulo": "Igual, un día después",
+   "fecha": "2027-01-05"
+  },
+  {
+   "id": "plan-1",
+   "titulo": "Capítulo 1",
+   "fecha": "2027-01-05",
+   "inicio": "20:00",
+   "fin": "21:00",
+   "nota": "Semana 1"
+  }
+ ],
+ "rutinas": [
+  {
+   "id": "ingles",
+   "titulo": "Inglés: 10 minutos",
+   "horas": [
+    "21:00"
+   ],
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ]
+}

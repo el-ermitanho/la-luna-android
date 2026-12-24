@@ -1,0 +1,499 @@
+# 2026-12-10 jueves 10 dic 2026 0/3
+- t:trabajo:correo:2026-12-10 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-10 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-10 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-10T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-10
+@ 2026-12-10T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-10:t:trabajo:correo:2026-12-10
+@ 2026-12-10T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-10:t:trabajo:jornada:2026-12-10
+@ 2026-12-10T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-10:r:ingles:1260:2026-12-10
+# 2026-12-11 viernes 11 dic 2026 0/3
+- t:trabajo:correo:2026-12-11 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-11 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-11 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-11T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-11
+@ 2026-12-11T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-11:t:trabajo:correo:2026-12-11
+@ 2026-12-11T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-11:t:trabajo:jornada:2026-12-11
+@ 2026-12-11T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-11:r:ingles:1260:2026-12-11
+# 2026-12-12 sábado 12 dic 2026 0/1
+- r:ingles:1260:2026-12-12 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-12T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2026-12-12
+@ 2026-12-12T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-12:r:ingles:1260:2026-12-12
+# 2026-12-13 domingo 13 dic 2026 0/0
+# 2026-12-14 lunes 14 dic 2026 0/3
+- t:trabajo:correo:2026-12-14 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-14 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-14 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-14T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-14
+@ 2026-12-14T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-14:t:trabajo:correo:2026-12-14
+@ 2026-12-14T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-14:t:trabajo:jornada:2026-12-14
+@ 2026-12-14T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-14:r:ingles:1260:2026-12-14
+# 2026-12-15 martes 15 dic 2026 0/3
+- t:trabajo:correo:2026-12-15 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-15 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-15 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-15T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-15
+@ 2026-12-15T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-15:t:trabajo:correo:2026-12-15
+@ 2026-12-15T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-15:t:trabajo:jornada:2026-12-15
+@ 2026-12-15T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-15:r:ingles:1260:2026-12-15
+# 2026-12-16 miércoles 16 dic 2026 0/3
+- t:trabajo:correo:2026-12-16 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-16 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-16 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-16T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-16
+@ 2026-12-16T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-16:t:trabajo:correo:2026-12-16
+@ 2026-12-16T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-16:t:trabajo:jornada:2026-12-16
+@ 2026-12-16T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-16:r:ingles:1260:2026-12-16
+# 2026-12-17 jueves 17 dic 2026 0/3
+- t:trabajo:correo:2026-12-17 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-17 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-17 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-17T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-17
+@ 2026-12-17T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-17:t:trabajo:correo:2026-12-17
+@ 2026-12-17T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-17:t:trabajo:jornada:2026-12-17
+@ 2026-12-17T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-17:r:ingles:1260:2026-12-17
+# 2026-12-18 viernes 18 dic 2026 0/3
+- t:trabajo:correo:2026-12-18 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-18 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-18 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-18T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-18
+@ 2026-12-18T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-18:t:trabajo:correo:2026-12-18
+@ 2026-12-18T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-18:t:trabajo:jornada:2026-12-18
+@ 2026-12-18T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-18:r:ingles:1260:2026-12-18
+# 2026-12-19 sábado 19 dic 2026 0/1
+- r:ingles:1260:2026-12-19 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-19T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2026-12-19
+@ 2026-12-19T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-19:r:ingles:1260:2026-12-19
+# 2026-12-20 domingo 20 dic 2026 0/0
+# 2026-12-21 lunes 21 dic 2026 0/3
+- t:trabajo:correo:2026-12-21 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-21 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-21 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-21T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-21
+@ 2026-12-21T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-21:t:trabajo:correo:2026-12-21
+@ 2026-12-21T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-21:t:trabajo:jornada:2026-12-21
+@ 2026-12-21T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-21:r:ingles:1260:2026-12-21
+# 2026-12-22 martes 22 dic 2026 0/3
+- t:trabajo:correo:2026-12-22 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-22 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-22 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-22T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-22
+@ 2026-12-22T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-22:t:trabajo:correo:2026-12-22
+@ 2026-12-22T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-22:t:trabajo:jornada:2026-12-22
+@ 2026-12-22T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-22:r:ingles:1260:2026-12-22
+# 2026-12-23 miércoles 23 dic 2026 0/5
+- t:trabajo:correo:2026-12-23 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-23 | 08:00–17:00 | Jornada | Trabajo
+- s:s4 | 17:00 | Cita de dos días antes | 
+- t:viaje:empacar:2026-12-24 | 20:00–21:00 | Empacar a, b | Viaje · 1 día antes (jue 24 dic)
+- r:ingles:1260:2026-12-23 | 21:00 | Inglés: 10 minutos | Cada día
+! cruce:2026-12-23:t:viaje:empacar:2026-12-24:trabajo | AVISO | «Empacar a, b» (1 día antes de Viaje del jue 24 dic) cae en un día de Trabajo
+! cerca:2026-12-23:s:s4:viaje:2026-12-24 | AVISO | «Cita de dos días antes» es 1 día antes de Viaje (jue 24 dic)
+@ 2026-12-23T07:00 | Hoy: 5 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 17:00  Cita de dos días antes / 20:00–21:00  Empacar a, b / 21:00  Inglés: 10 minutos / • 2 avisos para revisar | resumen:2026-12-23
+@ 2026-12-23T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-23:t:trabajo:correo:2026-12-23
+@ 2026-12-23T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-23:t:trabajo:jornada:2026-12-23
+@ 2026-12-23T16:50 | Cita de dos días antes | 17:00 | act:2026-12-23:s:s4
+@ 2026-12-23T19:50 | Empacar a, b | 20:00–21:00 · Viaje · 1 día antes (jue 24 dic) | act:2026-12-23:t:viaje:empacar:2026-12-24
+@ 2026-12-23T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-23:r:ingles:1260:2026-12-23
+# 2026-12-24 jueves 24 dic 2026 0/5
+- t:viaje:carro:2026-12-24 | Todo el día | Revisar el carro | Viaje
+- t:viaje:revisar:2026-12-24 | 06:30 | Revisar a, c | Viaje
+- t:trabajo:correo:2026-12-24 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2026-12-24 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2026-12-24 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-24T06:20 | Revisar a, c | 06:30 · Viaje | act:2026-12-24:t:viaje:revisar:2026-12-24
+@ 2026-12-24T07:00 | Hoy: 5 actividades · Viaje, Trabajo | Todo el día  Revisar el carro / 06:30  Revisar a, c / 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2026-12-24
+@ 2026-12-24T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-24:t:trabajo:correo:2026-12-24
+@ 2026-12-24T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-24:t:trabajo:jornada:2026-12-24
+@ 2026-12-24T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-24:r:ingles:1260:2026-12-24
+# 2026-12-25 viernes 25 dic 2026 0/3
+- t:viaje:carro:2026-12-25 | Todo el día | Revisar el carro | Viaje
+- t:viaje:revisar:2026-12-25 | 06:30 | Revisar a, c | Viaje
+- r:ingles:1260:2026-12-25 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-25T06:20 | Revisar a, c | 06:30 · Viaje | act:2026-12-25:t:viaje:revisar:2026-12-25
+@ 2026-12-25T07:00 | Hoy: 3 actividades · Viaje | Todo el día  Revisar el carro / 06:30  Revisar a, c / 21:00  Inglés: 10 minutos | resumen:2026-12-25
+@ 2026-12-25T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-25:r:ingles:1260:2026-12-25
+# 2026-12-26 sábado 26 dic 2026 0/5
+- r:med:480:2026-12-26 | 08:00 | Tomar medicamento | 1 de 3 del día
+- r:med:840:2026-12-26 | 14:00 | Tomar medicamento | 2 de 3 del día
+- t:viaje:deshacer:2026-12-25 | 18:00–19:00 | Deshacer maleta | Viaje · 1 día después (vie 25 dic)
+- r:med:1200:2026-12-26 | 20:00 | Tomar medicamento | 3 de 3 del día
+- r:ingles:1260:2026-12-26 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2026-12-26T07:00 | Hoy: 5 actividades | 08:00  Tomar medicamento / 14:00  Tomar medicamento / 18:00–19:00  Deshacer maleta / 20:00  Tomar medicamento / 21:00  Inglés: 10 minutos | resumen:2026-12-26
+@ 2026-12-26T07:50 | Tomar medicamento | 08:00 · 1 de 3 del día | act:2026-12-26:r:med:480:2026-12-26
+@ 2026-12-26T13:50 | Tomar medicamento | 14:00 · 2 de 3 del día | act:2026-12-26:r:med:840:2026-12-26
+@ 2026-12-26T17:50 | Deshacer maleta | 18:00–19:00 · Viaje · 1 día después (vie 25 dic) | act:2026-12-26:t:viaje:deshacer:2026-12-25
+@ 2026-12-26T19:50 | Tomar medicamento | 20:00 · 3 de 3 del día | act:2026-12-26:r:med:1200:2026-12-26
+@ 2026-12-26T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-26:r:ingles:1260:2026-12-26
+# 2026-12-27 domingo 27 dic 2026 0/5
+- t:turno:cena:2026-12-29 | Todo el día | Preparar cena | Turno de noche · 2 días antes (mar 29 dic)
+- r:med:480:2026-12-27 | 08:00 | Tomar medicamento | 1 de 3 del día
+- r:med:840:2026-12-27 | 14:00 | Tomar medicamento | 2 de 3 del día
+- r:med:1200:2026-12-27 | 20:00 | Tomar medicamento | 3 de 3 del día
+- t:viaje:empacar:2026-12-28 | 20:00–21:00 | Empacar a, b | Viaje · 1 día antes (lun 28 dic)
+@ 2026-12-27T07:00 | Hoy: 5 actividades | Todo el día  Preparar cena / 08:00  Tomar medicamento / 14:00  Tomar medicamento / 20:00  Tomar medicamento / 20:00–21:00  Empacar a, b | resumen:2026-12-27
+@ 2026-12-27T07:50 | Tomar medicamento | 08:00 · 1 de 3 del día | act:2026-12-27:r:med:480:2026-12-27
+@ 2026-12-27T13:50 | Tomar medicamento | 14:00 · 2 de 3 del día | act:2026-12-27:r:med:840:2026-12-27
+@ 2026-12-27T19:50 | Tomar medicamento | 20:00 · 3 de 3 del día | act:2026-12-27:r:med:1200:2026-12-27
+@ 2026-12-27T19:50 | Empacar a, b | 20:00–21:00 · Viaje · 1 día antes (lun 28 dic) | act:2026-12-27:t:viaje:empacar:2026-12-28
+# 2026-12-28 lunes 28 dic 2026 3/11
+- t:turno:cena:2026-12-30 | Todo el día | Preparar cena | Turno de noche · 2 días antes (mié 30 dic)
+- t:viaje:carro:2026-12-28 | Todo el día | Revisar el carro | Viaje
+- s:s3 | Todo el día | Zapatos | 
+- s:s2 | Todo el día | álbum de fotos | 
+- t:viaje:revisar:2026-12-28 | 06:30 | Revisar a, c | Viaje
+- t:trabajo:correo:2026-12-28 | 08:00 | Revisar correo | Trabajo
+- r:med:480:2026-12-28 | 08:00 | Tomar medicamento | 1 de 3 del día
+- t:trabajo:jornada:2026-12-28 | 08:00–17:00 | Jornada | Trabajo
+- s:s1 | 10:00–11:00 | Médico | 
+- r:med:840:2026-12-28 | 14:00 | Tomar medicamento | 2 de 3 del día
+- r:med:1200:2026-12-28 | 20:00 | Tomar medicamento | 3 de 3 del día
+- r:ingles:1260:2026-12-28 | 21:00 | Inglés: 10 minutos | Cada día
+! solape:2026-12-28:s:s1|t:trabajo:jornada:2026-12-28 | CHOQUE | «Jornada» (08:00–17:00) se cruza con «Médico» (10:00–11:00)
+! cruce:2026-12-28:t:turno:cena:2026-12-30:viaje | AVISO | «Preparar cena» (2 días antes de Turno de noche del mié 30 dic) cae en un día de Viaje
+! cruce:2026-12-28:t:turno:cena:2026-12-30:trabajo | AVISO | «Preparar cena» (2 días antes de Turno de noche del mié 30 dic) cae en un día de Trabajo
+! cerca:2026-12-28:s:s3:turno:2026-12-30 | AVISO | «Zapatos» es 2 días antes de Turno de noche (mié 30 dic)
+! cerca:2026-12-28:s:s2:turno:2026-12-30 | AVISO | «álbum de fotos» es 2 días antes de Turno de noche (mié 30 dic)
+! cerca:2026-12-28:s:s1:turno:2026-12-30 | AVISO | «Médico» es 2 días antes de Turno de noche (mié 30 dic)
+! cerca:2026-12-28:s:s3:turno:2026-12-29 | AVISO | «Zapatos» es 1 día antes de Turno de noche (mar 29 dic)
+! cerca:2026-12-28:s:s2:turno:2026-12-29 | AVISO | «álbum de fotos» es 1 día antes de Turno de noche (mar 29 dic)
+! cerca:2026-12-28:s:s1:turno:2026-12-29 | AVISO | «Médico» es 1 día antes de Turno de noche (mar 29 dic)
+@ 2026-12-28T06:20 | Revisar a, c | 06:30 · Viaje | act:2026-12-28:t:viaje:revisar:2026-12-28
+@ 2026-12-28T07:00 | Hoy: 11 actividades · Viaje, Trabajo | Todo el día  Preparar cena / Todo el día  Zapatos / Todo el día  álbum de fotos / 06:30  Revisar a, c / 08:00  Revisar correo / 08:00  Tomar medicamento / 08:00–17:00  Jornada / 10:00–11:00  Médico / … y 3 más / ⚠ 1 choque de horario / • 8 avisos para revisar | resumen:2026-12-28
+@ 2026-12-28T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-28:t:trabajo:jornada:2026-12-28
+@ 2026-12-28T13:50 | Tomar medicamento | 14:00 · 2 de 3 del día | act:2026-12-28:r:med:840:2026-12-28
+@ 2026-12-28T19:50 | Tomar medicamento | 20:00 · 3 de 3 del día | act:2026-12-28:r:med:1200:2026-12-28
+@ 2026-12-28T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-28:r:ingles:1260:2026-12-28
+# 2026-12-29 martes 29 dic 2026 0/7
+- t:trabajo:correo:2026-12-29 | 08:00 | Revisar correo | Trabajo
+- r:med:480:2026-12-29 | 08:00 | Tomar medicamento | 1 de 3 del día
+- t:trabajo:jornada:2026-12-29 | 08:00–17:00 | Jornada | Trabajo
+- r:med:840:2026-12-29 | 14:00 | Tomar medicamento | 2 de 3 del día
+- t:viaje:deshacer:2026-12-28 | 18:00–19:00 | Deshacer maleta | Viaje · 1 día después (lun 28 dic)
+- r:med:1200:2026-12-29 | 20:00 | Tomar medicamento | 3 de 3 del día
+- r:ingles:1260:2026-12-29 | 21:00 | Inglés: 10 minutos | Cada día
+! cruce:2026-12-29:t:viaje:deshacer:2026-12-28:trabajo | AVISO | «Deshacer maleta» (1 día después de Viaje del lun 28 dic) cae en un día de Trabajo
+! cruce:2026-12-29:t:viaje:deshacer:2026-12-28:turno | AVISO | «Deshacer maleta» (1 día después de Viaje del lun 28 dic) cae en un día de Turno de noche
+@ 2026-12-29T07:00 | Hoy: 7 actividades · Trabajo, Turno de noche | 08:00  Revisar correo / 08:00  Tomar medicamento / 08:00–17:00  Jornada / 14:00  Tomar medicamento / 18:00–19:00  Deshacer maleta / 20:00  Tomar medicamento / 21:00  Inglés: 10 minutos / • 2 avisos para revisar | resumen:2026-12-29
+@ 2026-12-29T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-29:t:trabajo:correo:2026-12-29
+@ 2026-12-29T07:50 | Tomar medicamento | 08:00 · 1 de 3 del día | act:2026-12-29:r:med:480:2026-12-29
+@ 2026-12-29T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-29:t:trabajo:jornada:2026-12-29
+@ 2026-12-29T13:50 | Tomar medicamento | 14:00 · 2 de 3 del día | act:2026-12-29:r:med:840:2026-12-29
+@ 2026-12-29T17:50 | Deshacer maleta | 18:00–19:00 · Viaje · 1 día después (lun 28 dic) | act:2026-12-29:t:viaje:deshacer:2026-12-28
+@ 2026-12-29T19:50 | Tomar medicamento | 20:00 · 3 de 3 del día | act:2026-12-29:r:med:1200:2026-12-29
+@ 2026-12-29T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-29:r:ingles:1260:2026-12-29
+# 2026-12-30 miércoles 30 dic 2026 0/7
+- t:trabajo:correo:2026-12-30 | 08:00 | Revisar correo | Trabajo
+- r:med:480:2026-12-30 | 08:00 | Tomar medicamento | 1 de 3 del día
+- t:trabajo:jornada:2026-12-30 | 08:00–17:00 | Jornada | Trabajo
+- t:turno:dormir:2026-12-29 | 09:00–13:00 | Dormir de día | Turno de noche · 1 día después (mar 29 dic)
+- r:med:840:2026-12-30 | 14:00 | Tomar medicamento | 2 de 3 del día
+- r:med:1200:2026-12-30 | 20:00 | Tomar medicamento | 3 de 3 del día
+- r:ingles:1260:2026-12-30 | 21:00 | Inglés: 10 minutos | Cada día
+! solape:2026-12-30:t:trabajo:jornada:2026-12-30|t:turno:dormir:2026-12-29 | CHOQUE | «Jornada» (08:00–17:00) se cruza con «Dormir de día» (09:00–13:00)
+! cruce:2026-12-30:t:turno:dormir:2026-12-29:trabajo | AVISO | «Dormir de día» (1 día después de Turno de noche del mar 29 dic) cae en un día de Trabajo
+@ 2026-12-30T07:00 | Hoy: 7 actividades · Trabajo, Turno de noche | 08:00  Revisar correo / 08:00  Tomar medicamento / 08:00–17:00  Jornada / 09:00–13:00  Dormir de día / 14:00  Tomar medicamento / 20:00  Tomar medicamento / 21:00  Inglés: 10 minutos / ⚠ 1 choque de horario / • 1 aviso para revisar | resumen:2026-12-30
+@ 2026-12-30T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-30:t:trabajo:correo:2026-12-30
+@ 2026-12-30T07:50 | Tomar medicamento | 08:00 · 1 de 3 del día | act:2026-12-30:r:med:480:2026-12-30
+@ 2026-12-30T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-30:t:trabajo:jornada:2026-12-30
+@ 2026-12-30T08:50 | Dormir de día | 09:00–13:00 · Turno de noche · 1 día después (mar 29 dic) | act:2026-12-30:t:turno:dormir:2026-12-29
+@ 2026-12-30T13:50 | Tomar medicamento | 14:00 · 2 de 3 del día | act:2026-12-30:r:med:840:2026-12-30
+@ 2026-12-30T19:50 | Tomar medicamento | 20:00 · 3 de 3 del día | act:2026-12-30:r:med:1200:2026-12-30
+@ 2026-12-30T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-30:r:ingles:1260:2026-12-30
+# 2026-12-31 jueves 31 dic 2026 0/9
+- s:s5 | 00:05 | Medicina de madrugada | 
+- t:trabajo:correo:2026-12-31 | 08:00 | Revisar correo | Trabajo
+- r:med:480:2026-12-31 | 08:00 | Tomar medicamento | 1 de 3 del día
+- t:trabajo:jornada:2026-12-31 | 08:00–17:00 | Jornada | Trabajo
+- t:turno:dormir:2026-12-30 | 09:00–13:00 | Dormir de día | Turno de noche · 1 día después (mié 30 dic)
+- r:med:840:2026-12-31 | 14:00 | Tomar medicamento | 2 de 3 del día
+- r:med:1200:2026-12-31 | 20:00 | Tomar medicamento | 3 de 3 del día
+- r:ingles:1260:2026-12-31 | 21:00 | Inglés: 10 minutos | Cada día
+- s:s6 | 23:00–24:00 | Año nuevo | 
+! solape:2026-12-31:t:trabajo:jornada:2026-12-31|t:turno:dormir:2026-12-30 | CHOQUE | «Jornada» (08:00–17:00) se cruza con «Dormir de día» (09:00–13:00)
+! cruce:2026-12-31:t:turno:dormir:2026-12-30:trabajo | AVISO | «Dormir de día» (1 día después de Turno de noche del mié 30 dic) cae en un día de Trabajo
+! cerca:2026-12-31:s:s5:turno:2026-12-30 | AVISO | «Medicina de madrugada» es 1 día después de Turno de noche (mié 30 dic)
+! cerca:2026-12-31:s:s6:turno:2026-12-30 | AVISO | «Año nuevo» es 1 día después de Turno de noche (mié 30 dic)
+@ 2026-12-30T23:55 | Medicina de madrugada | 00:05 | act:2026-12-31:s:s5
+@ 2026-12-31T07:00 | Hoy: 9 actividades · Trabajo | 00:05  Medicina de madrugada / 08:00  Revisar correo / 08:00  Tomar medicamento / 08:00–17:00  Jornada / 09:00–13:00  Dormir de día / 14:00  Tomar medicamento / 20:00  Tomar medicamento / 21:00  Inglés: 10 minutos / … y 1 más / ⚠ 1 choque de horario / • 3 avisos para revisar | resumen:2026-12-31
+@ 2026-12-31T07:50 | Revisar correo | 08:00 · Trabajo | act:2026-12-31:t:trabajo:correo:2026-12-31
+@ 2026-12-31T07:50 | Tomar medicamento | 08:00 · 1 de 3 del día | act:2026-12-31:r:med:480:2026-12-31
+@ 2026-12-31T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2026-12-31:t:trabajo:jornada:2026-12-31
+@ 2026-12-31T08:50 | Dormir de día | 09:00–13:00 · Turno de noche · 1 día después (mié 30 dic) | act:2026-12-31:t:turno:dormir:2026-12-30
+@ 2026-12-31T13:50 | Tomar medicamento | 14:00 · 2 de 3 del día | act:2026-12-31:r:med:840:2026-12-31
+@ 2026-12-31T19:50 | Tomar medicamento | 20:00 · 3 de 3 del día | act:2026-12-31:r:med:1200:2026-12-31
+@ 2026-12-31T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2026-12-31:r:ingles:1260:2026-12-31
+@ 2026-12-31T22:50 | Año nuevo | 23:00–24:00 | act:2026-12-31:s:s6
+# 2027-01-01 viernes 1 ene 2027 0/1
+- r:ingles:1260:2027-01-01 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-01T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-01
+@ 2027-01-01T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-01:r:ingles:1260:2027-01-01
+# 2027-01-02 sábado 2 ene 2027 0/1
+- r:ingles:1260:2027-01-02 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-02T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-02
+@ 2027-01-02T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-02:r:ingles:1260:2027-01-02
+# 2027-01-03 domingo 3 ene 2027 0/0
+# 2027-01-04 lunes 4 ene 2027 0/3
+- t:trabajo:correo:2027-01-04 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2027-01-04 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2027-01-04 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-04T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2027-01-04
+@ 2027-01-04T07:50 | Revisar correo | 08:00 · Trabajo | act:2027-01-04:t:trabajo:correo:2027-01-04
+@ 2027-01-04T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2027-01-04:t:trabajo:jornada:2027-01-04
+@ 2027-01-04T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-04:r:ingles:1260:2027-01-04
+# 2027-01-05 martes 5 ene 2027 0/3
+- t:trabajo:correo:2027-01-05 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2027-01-05 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2027-01-05 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-05T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2027-01-05
+@ 2027-01-05T07:50 | Revisar correo | 08:00 · Trabajo | act:2027-01-05:t:trabajo:correo:2027-01-05
+@ 2027-01-05T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2027-01-05:t:trabajo:jornada:2027-01-05
+@ 2027-01-05T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-05:r:ingles:1260:2027-01-05
+# 2027-01-06 miércoles 6 ene 2027 0/3
+- t:trabajo:correo:2027-01-06 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2027-01-06 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2027-01-06 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-06T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2027-01-06
+@ 2027-01-06T07:50 | Revisar correo | 08:00 · Trabajo | act:2027-01-06:t:trabajo:correo:2027-01-06
+@ 2027-01-06T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2027-01-06:t:trabajo:jornada:2027-01-06
+@ 2027-01-06T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-06:r:ingles:1260:2027-01-06
+# 2027-01-07 jueves 7 ene 2027 0/3
+- t:trabajo:correo:2027-01-07 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2027-01-07 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2027-01-07 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-07T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2027-01-07
+@ 2027-01-07T07:50 | Revisar correo | 08:00 · Trabajo | act:2027-01-07:t:trabajo:correo:2027-01-07
+@ 2027-01-07T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2027-01-07:t:trabajo:jornada:2027-01-07
+@ 2027-01-07T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-07:r:ingles:1260:2027-01-07
+# 2027-01-08 viernes 8 ene 2027 0/3
+- t:trabajo:correo:2027-01-08 | 08:00 | Revisar correo | Trabajo
+- t:trabajo:jornada:2027-01-08 | 08:00–17:00 | Jornada | Trabajo
+- r:ingles:1260:2027-01-08 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-08T07:00 | Hoy: 3 actividades · Trabajo | 08:00  Revisar correo / 08:00–17:00  Jornada / 21:00  Inglés: 10 minutos | resumen:2027-01-08
+@ 2027-01-08T07:50 | Revisar correo | 08:00 · Trabajo | act:2027-01-08:t:trabajo:correo:2027-01-08
+@ 2027-01-08T07:50 | Jornada | 08:00–17:00 · Trabajo | act:2027-01-08:t:trabajo:jornada:2027-01-08
+@ 2027-01-08T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-08:r:ingles:1260:2027-01-08
+# 2027-01-09 sábado 9 ene 2027 0/1
+- r:ingles:1260:2027-01-09 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-09T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-09
+@ 2027-01-09T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-09:r:ingles:1260:2027-01-09
+# 2027-01-10 domingo 10 ene 2027 0/0
+# 2027-01-11 lunes 11 ene 2027 0/2
+- t:viaje:empacar:2027-01-12 | 20:00–21:00 | Empacar a, b | Viaje · 1 día antes (mar 12 ene)
+- r:ingles:1260:2027-01-11 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-11T07:00 | Hoy: 2 actividades | 20:00–21:00  Empacar a, b / 21:00  Inglés: 10 minutos | resumen:2027-01-11
+@ 2027-01-11T19:50 | Empacar a, b | 20:00–21:00 · Viaje · 1 día antes (mar 12 ene) | act:2027-01-11:t:viaje:empacar:2027-01-12
+@ 2027-01-11T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-11:r:ingles:1260:2027-01-11
+# 2027-01-12 martes 12 ene 2027 0/3
+- t:viaje:carro:2027-01-12 | Todo el día | Revisar el carro | Viaje
+- t:viaje:revisar:2027-01-12 | 06:30 | Revisar a, c | Viaje
+- r:ingles:1260:2027-01-12 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-12T06:20 | Revisar a, c | 06:30 · Viaje | act:2027-01-12:t:viaje:revisar:2027-01-12
+@ 2027-01-12T07:00 | Hoy: 3 actividades · Viaje | Todo el día  Revisar el carro / 06:30  Revisar a, c / 21:00  Inglés: 10 minutos | resumen:2027-01-12
+@ 2027-01-12T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-12:r:ingles:1260:2027-01-12
+# 2027-01-13 miércoles 13 ene 2027 0/2
+- t:viaje:deshacer:2027-01-12 | 18:00–19:00 | Deshacer maleta | Viaje · 1 día después (mar 12 ene)
+- r:ingles:1260:2027-01-13 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-13T07:00 | Hoy: 2 actividades | 18:00–19:00  Deshacer maleta / 21:00  Inglés: 10 minutos | resumen:2027-01-13
+@ 2027-01-13T17:50 | Deshacer maleta | 18:00–19:00 · Viaje · 1 día después (mar 12 ene) | act:2027-01-13:t:viaje:deshacer:2027-01-12
+@ 2027-01-13T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-13:r:ingles:1260:2027-01-13
+# 2027-01-14 jueves 14 ene 2027 0/1
+- r:ingles:1260:2027-01-14 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-14T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-14
+@ 2027-01-14T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-14:r:ingles:1260:2027-01-14
+# 2027-01-15 viernes 15 ene 2027 0/1
+- r:ingles:1260:2027-01-15 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-15T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-15
+@ 2027-01-15T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-15:r:ingles:1260:2027-01-15
+# 2027-01-16 sábado 16 ene 2027 0/1
+- r:ingles:1260:2027-01-16 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-16T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-16
+@ 2027-01-16T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-16:r:ingles:1260:2027-01-16
+# 2027-01-17 domingo 17 ene 2027 0/0
+# 2027-01-18 lunes 18 ene 2027 0/1
+- r:ingles:1260:2027-01-18 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-18T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-18
+@ 2027-01-18T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-18:r:ingles:1260:2027-01-18
+# 2027-01-19 martes 19 ene 2027 0/1
+- r:ingles:1260:2027-01-19 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-19T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-19
+@ 2027-01-19T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-19:r:ingles:1260:2027-01-19
+# 2027-01-20 miércoles 20 ene 2027 0/1
+- r:ingles:1260:2027-01-20 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-20T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-20
+@ 2027-01-20T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-20:r:ingles:1260:2027-01-20
+# 2027-01-21 jueves 21 ene 2027 0/1
+- r:ingles:1260:2027-01-21 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-21T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-21
+@ 2027-01-21T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-21:r:ingles:1260:2027-01-21
+# 2027-01-22 viernes 22 ene 2027 0/1
+- r:ingles:1260:2027-01-22 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-22T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-22
+@ 2027-01-22T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-22:r:ingles:1260:2027-01-22
+# 2027-01-23 sábado 23 ene 2027 0/1
+- r:ingles:1260:2027-01-23 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-23T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-23
+@ 2027-01-23T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-23:r:ingles:1260:2027-01-23
+# 2027-01-24 domingo 24 ene 2027 0/0
+# 2027-01-25 lunes 25 ene 2027 0/1
+- r:ingles:1260:2027-01-25 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-25T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-25
+@ 2027-01-25T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-25:r:ingles:1260:2027-01-25
+# 2027-01-26 martes 26 ene 2027 0/2
+- t:viaje:empacar:2027-01-27 | 20:00–21:00 | Empacar a, b | Viaje · 1 día antes (mié 27 ene)
+- r:ingles:1260:2027-01-26 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-26T07:00 | Hoy: 2 actividades | 20:00–21:00  Empacar a, b / 21:00  Inglés: 10 minutos | resumen:2027-01-26
+@ 2027-01-26T19:50 | Empacar a, b | 20:00–21:00 · Viaje · 1 día antes (mié 27 ene) | act:2027-01-26:t:viaje:empacar:2027-01-27
+@ 2027-01-26T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-26:r:ingles:1260:2027-01-26
+# 2027-01-27 miércoles 27 ene 2027 0/3
+- t:viaje:carro:2027-01-27 | Todo el día | Revisar el carro | Viaje
+- t:viaje:revisar:2027-01-27 | 06:30 | Revisar a, c | Viaje
+- r:ingles:1260:2027-01-27 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-27T06:20 | Revisar a, c | 06:30 · Viaje | act:2027-01-27:t:viaje:revisar:2027-01-27
+@ 2027-01-27T07:00 | Hoy: 3 actividades · Viaje | Todo el día  Revisar el carro / 06:30  Revisar a, c / 21:00  Inglés: 10 minutos | resumen:2027-01-27
+@ 2027-01-27T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-27:r:ingles:1260:2027-01-27
+# 2027-01-28 jueves 28 ene 2027 0/2
+- t:viaje:deshacer:2027-01-27 | 18:00–19:00 | Deshacer maleta | Viaje · 1 día después (mié 27 ene)
+- r:ingles:1260:2027-01-28 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-28T07:00 | Hoy: 2 actividades | 18:00–19:00  Deshacer maleta / 21:00  Inglés: 10 minutos | resumen:2027-01-28
+@ 2027-01-28T17:50 | Deshacer maleta | 18:00–19:00 · Viaje · 1 día después (mié 27 ene) | act:2027-01-28:t:viaje:deshacer:2027-01-27
+@ 2027-01-28T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-28:r:ingles:1260:2027-01-28
+# 2027-01-29 viernes 29 ene 2027 0/1
+- r:ingles:1260:2027-01-29 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-29T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-29
+@ 2027-01-29T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-29:r:ingles:1260:2027-01-29
+# 2027-01-30 sábado 30 ene 2027 0/1
+- r:ingles:1260:2027-01-30 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-01-30T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-01-30
+@ 2027-01-30T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-01-30:r:ingles:1260:2027-01-30
+# 2027-01-31 domingo 31 ene 2027 0/0
+# 2027-02-01 lunes 1 feb 2027 0/1
+- r:ingles:1260:2027-02-01 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-01T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-01
+@ 2027-02-01T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-01:r:ingles:1260:2027-02-01
+# 2027-02-02 martes 2 feb 2027 0/1
+- r:ingles:1260:2027-02-02 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-02T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-02
+@ 2027-02-02T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-02:r:ingles:1260:2027-02-02
+# 2027-02-03 miércoles 3 feb 2027 0/1
+- r:ingles:1260:2027-02-03 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-03T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-03
+@ 2027-02-03T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-03:r:ingles:1260:2027-02-03
+# 2027-02-04 jueves 4 feb 2027 0/1
+- r:ingles:1260:2027-02-04 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-04T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-04
+@ 2027-02-04T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-04:r:ingles:1260:2027-02-04
+# 2027-02-05 viernes 5 feb 2027 0/1
+- r:ingles:1260:2027-02-05 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-05T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-05
+@ 2027-02-05T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-05:r:ingles:1260:2027-02-05
+# 2027-02-06 sábado 6 feb 2027 0/1
+- r:ingles:1260:2027-02-06 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-06T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-06
+@ 2027-02-06T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-06:r:ingles:1260:2027-02-06
+# 2027-02-07 domingo 7 feb 2027 0/0
+# 2027-02-08 lunes 8 feb 2027 0/1
+- r:ingles:1260:2027-02-08 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-08T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-08
+@ 2027-02-08T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-08:r:ingles:1260:2027-02-08
+# 2027-02-09 martes 9 feb 2027 0/1
+- r:ingles:1260:2027-02-09 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-09T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-09
+@ 2027-02-09T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-09:r:ingles:1260:2027-02-09
+# 2027-02-10 miércoles 10 feb 2027 0/2
+- t:viaje:empacar:2027-02-11 | 20:00–21:00 | Empacar a, b | Viaje · 1 día antes (jue 11 feb)
+- r:ingles:1260:2027-02-10 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-10T07:00 | Hoy: 2 actividades | 20:00–21:00  Empacar a, b / 21:00  Inglés: 10 minutos | resumen:2027-02-10
+@ 2027-02-10T19:50 | Empacar a, b | 20:00–21:00 · Viaje · 1 día antes (jue 11 feb) | act:2027-02-10:t:viaje:empacar:2027-02-11
+@ 2027-02-10T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-10:r:ingles:1260:2027-02-10
+# 2027-02-11 jueves 11 feb 2027 0/3
+- t:viaje:carro:2027-02-11 | Todo el día | Revisar el carro | Viaje
+- t:viaje:revisar:2027-02-11 | 06:30 | Revisar a, c | Viaje
+- r:ingles:1260:2027-02-11 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-11T06:20 | Revisar a, c | 06:30 · Viaje | act:2027-02-11:t:viaje:revisar:2027-02-11
+@ 2027-02-11T07:00 | Hoy: 3 actividades · Viaje | Todo el día  Revisar el carro / 06:30  Revisar a, c / 21:00  Inglés: 10 minutos | resumen:2027-02-11
+@ 2027-02-11T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-11:r:ingles:1260:2027-02-11
+# 2027-02-12 viernes 12 feb 2027 0/2
+- t:viaje:deshacer:2027-02-11 | 18:00–19:00 | Deshacer maleta | Viaje · 1 día después (jue 11 feb)
+- r:ingles:1260:2027-02-12 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-12T07:00 | Hoy: 2 actividades | 18:00–19:00  Deshacer maleta / 21:00  Inglés: 10 minutos | resumen:2027-02-12
+@ 2027-02-12T17:50 | Deshacer maleta | 18:00–19:00 · Viaje · 1 día después (jue 11 feb) | act:2027-02-12:t:viaje:deshacer:2027-02-11
+@ 2027-02-12T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-12:r:ingles:1260:2027-02-12
+# 2027-02-13 sábado 13 feb 2027 0/1
+- r:ingles:1260:2027-02-13 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-13T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-13
+@ 2027-02-13T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-13:r:ingles:1260:2027-02-13
+# 2027-02-14 domingo 14 feb 2027 0/0
+# 2027-02-15 lunes 15 feb 2027 0/1
+- r:ingles:1260:2027-02-15 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-15T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-15
+@ 2027-02-15T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-15:r:ingles:1260:2027-02-15
+# 2027-02-16 martes 16 feb 2027 0/1
+- r:ingles:1260:2027-02-16 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-16T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-16
+@ 2027-02-16T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-16:r:ingles:1260:2027-02-16
+# 2027-02-17 miércoles 17 feb 2027 0/1
+- r:ingles:1260:2027-02-17 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-17T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-17
+@ 2027-02-17T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-17:r:ingles:1260:2027-02-17
+# 2027-02-18 jueves 18 feb 2027 0/1
+- r:ingles:1260:2027-02-18 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-18T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-18
+@ 2027-02-18T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-18:r:ingles:1260:2027-02-18
+# 2027-02-19 viernes 19 feb 2027 0/1
+- r:ingles:1260:2027-02-19 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-19T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-19
+@ 2027-02-19T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-19:r:ingles:1260:2027-02-19
+# 2027-02-20 sábado 20 feb 2027 0/1
+- r:ingles:1260:2027-02-20 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-20T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-20
+@ 2027-02-20T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-20:r:ingles:1260:2027-02-20
+# 2027-02-21 domingo 21 feb 2027 0/0
+# 2027-02-22 lunes 22 feb 2027 0/1
+- r:ingles:1260:2027-02-22 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-22T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-22
+@ 2027-02-22T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-22:r:ingles:1260:2027-02-22
+# 2027-02-23 martes 23 feb 2027 0/1
+- r:ingles:1260:2027-02-23 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-23T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-23
+@ 2027-02-23T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-23:r:ingles:1260:2027-02-23
+# 2027-02-24 miércoles 24 feb 2027 0/1
+- r:ingles:1260:2027-02-24 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-24T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-02-24
+@ 2027-02-24T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-24:r:ingles:1260:2027-02-24
+# 2027-02-25 jueves 25 feb 2027 0/2
+- t:viaje:empacar:2027-02-26 | 20:00–21:00 | Empacar a, b | Viaje · 1 día antes (vie 26 feb)
+- r:ingles:1260:2027-02-25 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-25T07:00 | Hoy: 2 actividades | 20:00–21:00  Empacar a, b / 21:00  Inglés: 10 minutos | resumen:2027-02-25
+@ 2027-02-25T19:50 | Empacar a, b | 20:00–21:00 · Viaje · 1 día antes (vie 26 feb) | act:2027-02-25:t:viaje:empacar:2027-02-26
+@ 2027-02-25T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-25:r:ingles:1260:2027-02-25
+# 2027-02-26 viernes 26 feb 2027 0/4
+- t:turno:cena:2027-02-28 | Todo el día | Preparar cena | Turno de noche · 2 días antes (dom 28 feb)
+- t:viaje:carro:2027-02-26 | Todo el día | Revisar el carro | Viaje
+- t:viaje:revisar:2027-02-26 | 06:30 | Revisar a, c | Viaje
+- r:ingles:1260:2027-02-26 | 21:00 | Inglés: 10 minutos | Cada día
+! cruce:2027-02-26:t:turno:cena:2027-02-28:viaje | AVISO | «Preparar cena» (2 días antes de Turno de noche del dom 28 feb) cae en un día de Viaje
+@ 2027-02-26T06:20 | Revisar a, c | 06:30 · Viaje | act:2027-02-26:t:viaje:revisar:2027-02-26
+@ 2027-02-26T07:00 | Hoy: 4 actividades · Viaje | Todo el día  Preparar cena / Todo el día  Revisar el carro / 06:30  Revisar a, c / 21:00  Inglés: 10 minutos / • 1 aviso para revisar | resumen:2027-02-26
+@ 2027-02-26T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-26:r:ingles:1260:2027-02-26
+# 2027-02-27 sábado 27 feb 2027 0/2
+- t:viaje:deshacer:2027-02-26 | 18:00–19:00 | Deshacer maleta | Viaje · 1 día después (vie 26 feb)
+- r:ingles:1260:2027-02-27 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-02-27T07:00 | Hoy: 2 actividades | 18:00–19:00  Deshacer maleta / 21:00  Inglés: 10 minutos | resumen:2027-02-27
+@ 2027-02-27T17:50 | Deshacer maleta | 18:00–19:00 · Viaje · 1 día después (vie 26 feb) | act:2027-02-27:t:viaje:deshacer:2027-02-26
+@ 2027-02-27T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-02-27:r:ingles:1260:2027-02-27
+# 2027-02-28 domingo 28 feb 2027 0/0
+# 2027-03-01 lunes 1 mar 2027 0/2
+- t:turno:dormir:2027-02-28 | 09:00–13:00 | Dormir de día | Turno de noche · 1 día después (dom 28 feb)
+- r:ingles:1260:2027-03-01 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-03-01T07:00 | Hoy: 2 actividades | 09:00–13:00  Dormir de día / 21:00  Inglés: 10 minutos | resumen:2027-03-01
+@ 2027-03-01T08:50 | Dormir de día | 09:00–13:00 · Turno de noche · 1 día después (dom 28 feb) | act:2027-03-01:t:turno:dormir:2027-02-28
+@ 2027-03-01T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-03-01:r:ingles:1260:2027-03-01
+# 2027-03-02 martes 2 mar 2027 0/1
+- r:ingles:1260:2027-03-02 | 21:00 | Inglés: 10 minutos | Cada día
+@ 2027-03-02T07:00 | Hoy: 1 actividad | 21:00  Inglés: 10 minutos | resumen:2027-03-02
+@ 2027-03-02T20:50 | Inglés: 10 minutos | 21:00 · Cada día | act:2027-03-02:r:ingles:1260:2027-03-02
+Viaje: Cada 15 días desde 28 nov 2026
+Trabajo: Cada semana: L a V desde 1 dic 2026 hasta 8 ene 2027
+Tomar medicamento: 3 veces al día · todos los días · hasta 31 dic 2026: 08:00, 14:00 y 20:00
+Inglés: 10 minutos: 1 vez al día · L a S: 21:00
+{"app":"la-luna","version":1,"tipos":[{"id":"viaje","nombre":"Viaje","color":"#F4A582","agrupar":true,"plantillas":[{"id":"empacar","titulo":"Empacar a, b","dias":-1,"inicio":"20:00","fin":"21:00","nota":"cargador"},{"id":"revisar","titulo":"Revisar a, c","dias":0,"inicio":"06:30"},{"id":"carro","titulo":"Revisar el carro","dias":0},{"id":"deshacer","titulo":"Deshacer maleta","dias":1,"inicio":"18:00","fin":"19:00"}],"fechas":["2026-12-24","2026-12-25"],"repeticiones":[{"clase":"cada","inicio":"2026-11-28","cada":15}],"excepciones":["2026-12-13"]},{"id":"trabajo","nombre":"Trabajo","color":"#5B6BBF","agrupar":true,"plantillas":[{"id":"jornada","titulo":"Jornada","dias":0,"inicio":"08:00","fin":"17:00"},{"id":"correo","titulo":"Revisar correo","dias":0,"inicio":"08:00"}],"fechas":[],"repeticiones":[{"clase":"semanal","dias":[1,2,3,4,5],"desde":"2026-12-01","hasta":"2027-01-08"}],"excepciones":["2026-12-25","2027-01-01"]},{"id":"turno","nombre":"Turno de noche","color":"#4E9A7A","agrupar":false,"plantillas":[{"id":"dormir","titulo":"Dormir de día","dias":1,"inicio":"09:00","fin":"13:00"},{"id":"cena","titulo":"Preparar cena","dias":-2}],"fechas":["2026-12-29","2026-12-30","2027-02-28"],"repeticiones":[],"excepciones":[]}],"sueltas":[{"id":"s1","titulo":"Médico","fecha":"2026-12-28","inicio":"10:00","fin":"11:00","nota":"llevar \"exámenes\"\ny la orden"},{"id":"s2","titulo":"álbum de fotos","fecha":"2026-12-28"},{"id":"s3","titulo":"Zapatos","fecha":"2026-12-28"},{"id":"s4","titulo":"Cita de dos días antes","fecha":"2026-12-23","inicio":"17:00"},{"id":"s5","titulo":"Medicina de madrugada","fecha":"2026-12-31","inicio":"00:05"},{"id":"s6","titulo":"Año nuevo","fecha":"2026-12-31","inicio":"23:00","fin":"24:00"}],"rutinas":[{"id":"med","titulo":"Tomar medicamento","horas":["08:00","14:00","20:00"],"dias":[1,2,3,4,5,6,7],"desde":"2026-12-26","hasta":"2026-12-31","nota":"1 pastilla"},{"id":"ingles","titulo":"Inglés: 10 minutos","horas":["21:00"],"dias":[1,2,3,4,5,6]}],"hechas":["r:med:480:2026-12-28","s:s1","t:trabajo:correo:2026-12-28"],"omitidas":["t:viaje:carro:2026-12-28"],"vistos":["cruce:2026-12-26:t:viaje:deshacer:2026-12-25:trabajo"]}

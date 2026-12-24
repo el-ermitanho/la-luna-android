@@ -1,0 +1,210 @@
+{
+ "app": "la-luna",
+ "version": 1,
+ "tipos": [
+  {
+   "id": "viaje",
+   "nombre": "Viaje",
+   "color": "#F4A582",
+   "agrupar": true,
+   "plantillas": [
+    {
+     "id": "empacar",
+     "titulo": "Empacar a, b",
+     "dias": -1,
+     "inicio": "20:00",
+     "fin": "21:00",
+     "nota": "cargador"
+    },
+    {
+     "id": "revisar",
+     "titulo": "Revisar a, c",
+     "dias": 0,
+     "inicio": "06:30"
+    },
+    {
+     "id": "carro",
+     "titulo": "Revisar el carro",
+     "dias": 0
+    },
+    {
+     "id": "deshacer",
+     "titulo": "Deshacer maleta",
+     "dias": 1,
+     "inicio": "18:00",
+     "fin": "19:00"
+    }
+   ],
+   "fechas": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "repeticiones": [
+    {
+     "clase": "cada",
+     "inicio": "2026-11-28",
+     "cada": 15
+    }
+   ],
+   "excepciones": [
+    "2026-12-13"
+   ]
+  },
+  {
+   "id": "trabajo",
+   "nombre": "Trabajo",
+   "color": "#5B6BBF",
+   "agrupar": true,
+   "plantillas": [
+    {
+     "id": "jornada",
+     "titulo": "Jornada",
+     "dias": 0,
+     "inicio": "08:00",
+     "fin": "17:00"
+    },
+    {
+     "id": "correo",
+     "titulo": "Revisar correo",
+     "dias": 0,
+     "inicio": "08:00"
+    }
+   ],
+   "fechas": [],
+   "repeticiones": [
+    {
+     "clase": "semanal",
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "desde": "2026-12-01",
+     "hasta": "2027-01-08"
+    }
+   ],
+   "excepciones": [
+    "2026-12-25",
+    "2027-01-01"
+   ]
+  },
+  {
+   "id": "turno",
+   "nombre": "Turno de noche",
+   "color": "#4E9A7A",
+   "agrupar": false,
+   "plantillas": [
+    {
+     "id": "dormir",
+     "titulo": "Dormir de día",
+     "dias": 1,
+     "inicio": "09:00",
+     "fin": "13:00"
+    },
+    {
+     "id": "cena",
+     "titulo": "Preparar cena",
+     "dias": -2
+    }
+   ],
+   "fechas": [
+    "2026-12-29",
+    "2026-12-30",
+    "2027-02-28"
+   ],
+   "repeticiones": [],
+   "excepciones": []
+  }
+ ],
+ "sueltas": [
+  {
+   "id": "s1",
+   "titulo": "Médico",
+   "fecha": "2026-12-28",
+   "inicio": "10:00",
+   "fin": "11:00",
+   "nota": "llevar \"exámenes\"\ny la orden"
+  },
+  {
+   "id": "s2",
+   "titulo": "álbum de fotos",
+   "fecha": "2026-12-28"
+  },
+  {
+   "id": "s3",
+   "titulo": "Zapatos",
+   "fecha": "2026-12-28"
+  },
+  {
+   "id": "s4",
+   "titulo": "Cita de dos días antes",
+   "fecha": "2026-12-23",
+   "inicio": "17:00"
+  },
+  {
+   "id": "s5",
+   "titulo": "Medicina de madrugada",
+   "fecha": "2026-12-31",
+   "inicio": "00:05"
+  },
+  {
+   "id": "s6",
+   "titulo": "Año nuevo",
+   "fecha": "2026-12-31",
+   "inicio": "23:00",
+   "fin": "24:00"
+  }
+ ],
+ "rutinas": [
+  {
+   "id": "med",
+   "titulo": "Tomar medicamento",
+   "horas": [
+    "20:00",
+    "08:00",
+    "14:00",
+    "08:00"
+   ],
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "desde": "2026-12-26",
+   "hasta": "2026-12-31",
+   "nota": "1 pastilla"
+  },
+  {
+   "id": "ingles",
+   "titulo": "Inglés: 10 minutos",
+   "horas": [
+    "21:00"
+   ],
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "hechas": [
+  "s:s1",
+  "t:trabajo:correo:2026-12-28",
+  "r:med:480:2026-12-28"
+ ],
+ "omitidas": [
+  "t:viaje:carro:2026-12-28"
+ ],
+ "vistos": [
+  "cruce:2026-12-26:t:viaje:deshacer:2026-12-25:trabajo"
+ ]
+}

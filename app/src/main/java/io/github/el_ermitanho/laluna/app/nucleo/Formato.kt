@@ -17,8 +17,10 @@ import java.util.UUID
  *  "sueltas":[{"id":"s1","titulo":"Cita médica","fecha":"2026-11-27","inicio":"09:00","fin":"10:00","nota":""}],
  *  "rutinas":[{"id":"r1","titulo":"Tomar medicamento","horas":["08:00","14:00","20:00"],"dias":[1,2,3,4,5,6,7],
  *              "desde":"2026-12-14","hasta":"2026-12-31"}],
- *  "hechas":["s:s1","r:r1:480:2026-12-14"],"omitidas":[],"vistos":[]}
+ *  "hechas":["s:s1","r:r1:480:2026-12-14"],"omitidas":[],"vistos":[],
+ *  "cambios":{"hecha:s:s1":1764255600000}}
  * ```
+ * "cambios" es opcional: cuándo cambió o se borró cada cosa, para unir copias (ver [Cambios]).
  * Las horas van como "HH:MM" (fin puede ser "24:00"); sin "inicio" = todo el día. Días de la semana: 1 = lunes … 7 = domingo.
  */
 object Formato {
@@ -27,7 +29,7 @@ object Formato {
     fun nuevoId(): String = UUID.randomUUID().toString().replace("-", "").take(12)
 
     fun aJson(d: Datos): String = Json.escribir(
-        linkedMapOf(
+        linkedMapOf<String, Any?>(
             "app" to "la-luna",
             "version" to VERSION,
             "tipos" to d.tipos.map(::tipoAMapa),
@@ -36,7 +38,7 @@ object Formato {
             "hechas" to d.hechas.sorted(),
             "omitidas" to d.omitidas.sorted(),
             "vistos" to d.vistos.sorted(),
-        ),
+        ).also { if (d.cambios.isNotEmpty()) it["cambios"] = d.cambios.toSortedMap() },
     )
 
     /** Lee un respaldo. Lanza [IllegalArgumentException] si no es un JSON de La Luna. Ignora elementos dañados. */
@@ -51,6 +53,7 @@ object Formato {
             hechas = textos(raiz["hechas"]),
             omitidas = textos(raiz["omitidas"]),
             vistos = textos(raiz["vistos"]),
+            cambios = (raiz["cambios"] as? Map<*, *>).orEmpty().entries.mapNotNull { (k, v) -> (v as? Number)?.let { k.toString() to it.toLong() } }.toMap(),
         )
     }
 

@@ -20,7 +20,7 @@ La Luna rige los ciclos: lo que vuelve cada semana o cada quince días, y lo que
   - • **Cae en otro día marcado**: una actividad de antes/después cae en un día de otro tipo (el «Deshacer maleta» del viaje cae en un día de Trabajo) o en otro tramo del mismo tipo (dos viajes muy seguidos).
   - • **Actividad cerca de un día marcado**: tienes una actividad suelta en los días de antes/después de un tipo (una cita médica el día antes del viaje).
 - **Avisos** (opcionales, ⋮ → Avisos): notificación antes de cada actividad con hora (a la hora, 5, 10, 15, 30 o 60 min antes) y **resumen del día** por la mañana con los choques. Las hechas no avisan.
-- **Respaldo**: ⋮ → Exportar respaldo (archivo JSON para guardar o enviar) e Importar respaldo (o compartir/abrir el `.json` con La Luna). Al importar eliges **Agregar** (conserva lo que tienes; lo que ya existe con el mismo id se actualiza, sin duplicar) o **Reemplazar** (borra lo actual). Sirve para cargar un plan armado en otra parte. Formato en `nucleo/Formato.kt`.
+- **Respaldo**: ⋮ → Exportar respaldo (archivo JSON para guardar o enviar) e Importar respaldo (o compartir/abrir el `.json` con La Luna). Al importar eliges **Agregar** (une: en cada cosa queda la versión más reciente, también si la borraste o desmarcaste) o **Reemplazar** (borra lo actual; es lo que sirve para recuperar algo borrado). Un plan armado en otra parte, sin fechas de cambio, se agrega sin borrar nada ni duplicar. Formato en `nucleo/Formato.kt`.
 
 ## Cómo usarla
 
@@ -42,7 +42,7 @@ La Luna rige los ciclos: lo que vuelve cada semana o cada quince días, y lo que
   - `Modelos.kt`: `Franja` (todo el día / hora / segmento), `Suelta`, `Plantilla` (con desplazamiento en días), `Repeticion` (cada N días, semanal), `TipoDia`, `Datos`, `Instancia`.
   - `Agenda.kt`: genera las actividades de cada día (las de los tipos no se guardan: se calculan; se guarda el «hecho» por instancia con la clave `t:<tipo>:<actividad>:<día marcado>`), tramos, marcar/quitar días, omitir.
   - `Conflictos.kt`: choques de horario, cruces de antes/después con otros días marcados y actividades cerca de un día marcado.
-  - `Recordatorios.kt`: qué notificar y cuándo. `Formato.kt`: JSON del archivo y del respaldo (con `Json.kt` propio). `Textos.kt`: fechas y horas en español.
+  - `Recordatorios.kt`: qué notificar y cuándo. `Formato.kt`: JSON del archivo y del respaldo (con `Json.kt` propio). `Textos.kt`: fechas y horas en español. `Cambios.kt`: cuándo cambió cada cosa, para unir la copia del celular y la de [La Luna para Windows](https://github.com/el-ermitanho/la-luna-windows). Los casos de `app/src/test/resources/casos` son los mismos en los dos repos.
 - `datos/` (archivo y ajustes), `avisos/` (AlarmManager + notificaciones), `ui/` (Compose), `registro/` (registro compartido de los Arcanos).
 
 Pruebas del núcleo: `./gradlew test`.
