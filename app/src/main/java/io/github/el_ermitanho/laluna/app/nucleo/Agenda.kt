@@ -141,26 +141,6 @@ object Agenda {
         return guardarTipo(datos, n)
     }
 
-    /**
-     * Suma [otro] a [datos] sin borrar nada: lo que ya existe (mismo id) queda con la versión de [otro] y lo demás
-     * se agrega al final. Lo hecho, omitido y visto se conserva, así que importar dos veces lo mismo no duplica.
-     */
-    fun agregar(datos: Datos, otro: Datos): Datos = Datos(
-        sueltas = unir(datos.sueltas, otro.sueltas) { it.id },
-        tipos = unir(datos.tipos, otro.tipos) { it.id },
-        rutinas = unir(datos.rutinas, otro.rutinas) { it.id },
-        hechas = datos.hechas + otro.hechas,
-        omitidas = datos.omitidas + otro.omitidas,
-        vistos = datos.vistos + otro.vistos,
-    )
-
-    private fun <T> unir(actuales: List<T>, nuevos: List<T>, id: (T) -> String): List<T> {
-        val r = LinkedHashMap<String, T>()
-        actuales.forEach { r[id(it)] = it }
-        nuevos.forEach { r[id(it)] = it }
-        return r.values.toList()
-    }
-
     /** Próximos días marcados con el tipo, desde [desde] (incluido), hasta [maxDias] días adelante. */
     fun proximosDias(t: TipoDia, desde: LocalDate, cuantos: Int = 5, maxDias: Int = 400): List<LocalDate> {
         val r = ArrayList<LocalDate>()

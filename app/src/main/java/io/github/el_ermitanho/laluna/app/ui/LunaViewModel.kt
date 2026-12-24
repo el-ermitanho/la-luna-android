@@ -7,6 +7,7 @@ import io.github.el_ermitanho.laluna.app.avisos.Avisos
 import io.github.el_ermitanho.laluna.app.datos.Ajustes
 import io.github.el_ermitanho.laluna.app.datos.Almacen
 import io.github.el_ermitanho.laluna.app.nucleo.Agenda
+import io.github.el_ermitanho.laluna.app.nucleo.Cambios
 import io.github.el_ermitanho.laluna.app.nucleo.Datos
 import io.github.el_ermitanho.laluna.app.nucleo.Formato
 import io.github.el_ermitanho.laluna.app.nucleo.Recordatorios
@@ -46,9 +47,14 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
     private val ajustes = Ajustes(app)
 
     private val _estado = MutableStateFlow(
-        Estado(datos = Agenda.limpiarViejos(almacen.cargar(), LocalDate.now().minusDays(DIAS_GUARDADOS)), avisos = ajustes.avisos),
+        Estado(datos = limpiar(almacen.cargar()), avisos = ajustes.avisos),
     )
     val estado: StateFlow<Estado> = _estado
+
+    private fun limpiar(d: Datos) = Cambios.limpiar(
+        Agenda.limpiarViejos(d, LocalDate.now().minusDays(DIAS_GUARDADOS)),
+        System.currentTimeMillis() - DIAS_GUARDADOS * 24 * 60 * 60 * 1000,
+    )
 
     private val ctx get() = getApplication<Application>()
 
@@ -56,8 +62,9 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) { Avisos.programar(ctx) }
     }
 
-    private fun cambiar(f: (Datos) -> Datos) {
-        val nuevo = f(_estado.value.datos)
+    private fun cambiar(f: (Datos) -> Datos) = poner(_estado.value.datos.let { Cambios.sellar(it, f(it), System.currentTimeMillis()) })
+
+    private fun poner(nuevo: Datos) {
         _estado.update { it.copy(datos = nuevo) }
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -145,7 +152,7 @@ class LunaViewModel(app: Application) : AndroidViewModel(app) {
         _estado.update { it.copy(porImportar = null) }
         if (modo == Importar.CANCELAR) return
         val agregar = modo == Importar.AGREGAR
-        cambiar { if (agregar) Agenda.agregar(it, d) else d }
+        if (agregar) poner(Cambios.unir(_estado.value.datos, d, System.currentTimeMillis())) else cambiar { d }
         Registro.evento("IMPORTAR", if (agregar) "agregado" else "reemplazado", "tipos" to d.tipos.size, "sueltas" to d.sueltas.size, "rutinas" to d.rutinas.size)
         mensaje("${if (agregar) "Agregado a lo que tenías" else "Respaldo cargado"}: ${Textos.cantidad(d.tipos.size, "tipo", "tipos")}, ${Textos.cantidad(d.sueltas.size, "actividad", "actividades")} y ${Textos.cantidad(d.rutinas.size, "rutina", "rutinas")}.")
     }
