@@ -78,7 +78,9 @@ class MainActivity : ComponentActivity() {
                     !texto.isNullOrBlank() -> vm.recibirRespaldo(texto)
                 }
             }
-            Intent.ACTION_VIEW -> i.data?.let { leerArchivo(it) }
+            Intent.ACTION_VIEW -> i.data?.let {
+                if (it.scheme == "la-luna") vm.recibirEnlace(it.getQueryParameter("direccion"), it.getQueryParameter("clave")) else leerArchivo(it)
+            }
         }
     }
 

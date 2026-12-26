@@ -1,9 +1,11 @@
 package io.github.el_ermitanho.laluna.app.datos
 
 import android.content.Context
+import io.github.el_ermitanho.laluna.app.nucleo.Conexion
+import io.github.el_ermitanho.laluna.app.nucleo.Puente
 import io.github.el_ermitanho.laluna.app.nucleo.Recordatorios
 
-/** Ajustes de avisos (fuera del respaldo: son de este celular). */
+/** Ajustes de avisos y conexión con El Buey (fuera del respaldo: son de este celular). */
 class Ajustes(ctx: Context) {
     private val p = ctx.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
 
@@ -22,6 +24,11 @@ class Ajustes(ctx: Context) {
                 .putInt("horaResumen", a.horaResumen)
                 .apply()
         }
+
+    /** El PC con El Buey, si está conectado. */
+    var conexion: Conexion?
+        get() = Puente.leerEnlace(p.getString("bueyDireccion", null), p.getString("bueyClave", null))
+        set(c) { p.edit().putString("bueyDireccion", c?.direccion).putString("bueyClave", c?.clave).apply() }
 
     /** Hasta qué momento (epoch ms) ya se mostraron avisos. */
     var avisadoHasta: Long

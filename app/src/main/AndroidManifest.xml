@@ -6,12 +6,18 @@
     <!-- Volver a programar el siguiente aviso al prender el celular. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Solo para El Buey, en el PC de la casa, y solo si lo conectas (ver res/xml/red.xml). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Que el trabajo de cada hora espere a tener Wi-Fi. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:name=".LunaApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/red"
         android:supportsRtl="true"
         android:theme="@style/Theme.Luna">
 
@@ -36,11 +42,23 @@
                 <data android:scheme="content" />
                 <data android:mimeType="application/json" />
             </intent-filter>
+            <!-- El botón «Conectar La Luna» de El Buey. La app pregunta antes de conectar. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="la-luna" android:host="conectar" />
+            </intent-filter>
             <!-- Mantener presionado el ícono → «Enviar registro». -->
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/atajos_registro" />
         </activity>
+
+        <service
+            android:name=".buey.BueyJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
             android:name=".avisos.AvisoReceiver"

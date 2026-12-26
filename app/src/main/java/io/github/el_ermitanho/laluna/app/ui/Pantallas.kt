@@ -74,7 +74,7 @@ import io.github.el_ermitanho.arcanos.ui.ArcanosColores
 @Composable
 fun Choque() = MaterialTheme.colorScheme.error
 
-private enum class Ventana { AVISOS, ACERCA }
+private enum class Ventana { AVISOS, BUEY, ACERCA }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,6 +99,7 @@ fun App(e: Estado, vm: LunaViewModel, a: Acciones) {
                             "⋮",
                             listOf(
                                 "Avisos" to { ventana = Ventana.AVISOS },
+                                "El Buey" to { ventana = Ventana.BUEY },
                                 "Exportar respaldo (JSON)" to a.compartirRespaldo,
                                 "Importar respaldo" to a.abrirArchivo,
                                 "Acerca de" to { ventana = Ventana.ACERCA },
@@ -135,8 +136,10 @@ fun App(e: Estado, vm: LunaViewModel, a: Acciones) {
     }
 
     e.porImportar?.let { DialogoImportar(it, vm::confirmarImportar) }
+    e.porConectar?.let { DialogoConectar(it, vm::confirmarConectar) }
     when (ventana) {
         Ventana.AVISOS -> DialogoAvisos(e.avisos, a, vm::cambiarAvisos) { ventana = null }
+        Ventana.BUEY -> DialogoBuey(e.buey, vm) { ventana = null }
         Ventana.ACERCA -> AlertDialog(
             onDismissRequest = { ventana = null },
             title = { Text("XVIII · La Luna 0.1") },
@@ -144,7 +147,7 @@ fun App(e: Estado, vm: LunaViewModel, a: Acciones) {
                 Text(
                     "Checks de las actividades de cada día. Los tipos de día (Viaje, Trabajo…) cargan solos sus actividades, " +
                         "también las de antes y después, y La Luna avisa si algo se cruza.\n\n" +
-                        "Todo queda en este celular. Mantén presionado el ícono → «Enviar registro» para revisar errores.",
+                        "Todo queda en este celular; si conectas El Buey, comparte con tu PC solo las clases del plan. Mantén presionado el ícono → «Enviar registro» para revisar errores.",
                 )
             },
             confirmButton = { TextButton(onClick = { ventana = null }) { Text("Cerrar") } },

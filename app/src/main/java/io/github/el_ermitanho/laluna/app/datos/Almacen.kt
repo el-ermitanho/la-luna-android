@@ -20,13 +20,17 @@ class Almacen(private val ctx: Context) {
     }
 
     /** Escritura atómica: primero a un temporal y luego se renombra. */
-    @Synchronized
-    fun guardar(d: Datos) {
+    fun guardar(d: Datos): Unit = synchronized(CERROJO) {
         val tmp = File(ctx.filesDir, "luna.json.tmp")
         tmp.writeText(Formato.aJson(d))
         if (!tmp.renameTo(archivo)) {
             archivo.delete()
             tmp.renameTo(archivo)
         }
+    }
+
+    private companion object {
+        /** Uno para toda la app: la pantalla y el trabajo de El Buey pueden guardar a la vez. */
+        val CERROJO = Any()
     }
 }
