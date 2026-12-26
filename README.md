@@ -22,6 +22,16 @@ La Luna rige los ciclos: lo que vuelve cada semana o cada quince días, y lo que
 - **Avisos** (opcionales, ⋮ → Avisos): notificación antes de cada actividad con hora (a la hora, 5, 10, 15, 30 o 60 min antes) y **resumen del día** por la mañana con los choques. Las hechas no avisan.
 - **Respaldo**: ⋮ → Exportar respaldo (archivo JSON para guardar o enviar) e Importar respaldo (o compartir/abrir el `.json` con La Luna). Al importar eliges **Agregar** (une: en cada cosa queda la versión más reciente, también si la borraste o desmarcaste) o **Reemplazar** (borra lo actual; es lo que sirve para recuperar algo borrado). Un plan armado en otra parte, sin fechas de cambio, se agrega sin borrar nada ni duplicar. Formato en `nucleo/Formato.kt`.
 
+## Conectar con El Buey
+
+[El Buey](https://github.com/el-ermitanho/el-buey) lleva el plan de estudio en el PC de la casa. Conectados, las clases que se mueven o se marcan en una app cambian en la otra.
+
+1. Instala primero El Buey en el celular (su certificado también lo usa La Luna).
+2. En El Buey: **Ajustar → La Luna → Conectar La Luna**. La Luna pregunta antes de conectar.
+3. En ⋮ → **El Buey** ves si está al día, compartes ya o desconectas.
+
+Comparte al abrir, al marcar o mover algo y cada hora con Wi-Fi. Una clase que borres aquí no vuelve.
+
 ## Cómo usarla
 
 1. En **Tipos de día** → «+ Tipo de día»: «Trabajo», actividades *Jornada* 08:00–17:00, repetición «Días de la semana: L a V».
@@ -31,8 +41,9 @@ La Luna rige los ciclos: lo que vuelve cada semana o cada quince días, y lo que
 
 ## Privacidad
 
-- Sin internet ni cuentas: todo queda en la memoria privada de la app (`luna.json`), sin copia en la nube (`allowBackup=false`). Exporta el respaldo JSON para guardarlo.
-- Permisos: **notificaciones** (solo si activas los avisos) y **arranque** (para volver a programar el siguiente aviso al prender el celular). Usa alarmas normales, sin el permiso de alarmas exactas, así que un aviso puede llegar unos minutos tarde si el celular está en reposo.
+- Sin cuentas ni nube: todo queda en la memoria privada de la app (`luna.json`, `allowBackup=false`). Exporta el respaldo JSON para guardarlo.
+- **El Buey** (opcional): si lo conectas, comparte por el Wi-Fi de tu casa **solo las clases del plan** (fecha y si están hechas). Las demás actividades, los tipos de día y las rutinas no salen. La app solo confía en el certificado que instalaste para tu PC (`res/xml/red.xml`), así que no puede hablar con páginas de internet.
+- Permisos: **internet** y **estado de la red** (solo para El Buey), **notificaciones** (solo si activas los avisos) y **arranque** (para volver a programar el siguiente aviso al prender el celular). Usa alarmas normales, sin el permiso de alarmas exactas, así que un aviso puede llegar unos minutos tarde si el celular está en reposo.
 - Registro de errores: mantén presionado el ícono → «Enviar registro» (no incluye tus actividades, solo eventos de la app).
 
 ## Cómo está hecho
@@ -43,6 +54,7 @@ La Luna rige los ciclos: lo que vuelve cada semana o cada quince días, y lo que
   - `Agenda.kt`: genera las actividades de cada día (las de los tipos no se guardan: se calculan; se guarda el «hecho» por instancia con la clave `t:<tipo>:<actividad>:<día marcado>`), tramos, marcar/quitar días, omitir.
   - `Conflictos.kt`: choques de horario, cruces de antes/después con otros días marcados y actividades cerca de un día marcado.
   - `Recordatorios.kt`: qué notificar y cuándo. `Formato.kt`: JSON del archivo y del respaldo (con `Json.kt` propio). `Textos.kt`: fechas y horas en español. `Cambios.kt`: cuándo cambió cada cosa, para unir la copia del celular y la de [La Luna para Windows](https://github.com/el-ermitanho/la-luna-windows). Los casos de `app/src/test/resources/casos` son los mismos en los dos repos.
+- `nucleo/Puente.kt` decide qué se comparte con El Buey y `buey/` lo envía.
 - `datos/` (archivo y ajustes), `avisos/` (AlarmManager + notificaciones), `ui/` (Compose), `registro/` (registro compartido de los Arcanos).
 
 Pruebas del núcleo: `./gradlew test`.
