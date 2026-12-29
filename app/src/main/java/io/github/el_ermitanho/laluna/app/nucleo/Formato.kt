@@ -43,7 +43,7 @@ object Formato {
 
     /** Lee un respaldo. Lanza [IllegalArgumentException] si no es un JSON de La Luna. Ignora elementos dañados. */
     fun deJson(texto: String): Datos {
-        val raiz = Json.parse(texto.trim().removePrefix("﻿")) as? Map<*, *> ?: throw IllegalArgumentException("No es un objeto JSON")
+        val raiz = Json.parse(texto.trim().removePrefix("\uFEFF")) as? Map<*, *> ?: throw IllegalArgumentException("No es un objeto JSON")
         if (raiz["app"] != null && raiz["app"] != "la-luna") throw IllegalArgumentException("Este JSON es de otra app (${raiz["app"]})")
         if (raiz["tipos"] == null && raiz["sueltas"] == null && raiz["rutinas"] == null) throw IllegalArgumentException("No tiene tipos ni actividades de La Luna")
         return Datos(
